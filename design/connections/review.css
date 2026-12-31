@@ -1,0 +1,58 @@
+:root { color-scheme: light; background: #f3f5f1; }
+body { display: grid; grid-template-columns: 206px minmax(0,1fr); min-height: 100dvh; color: #263d3d; }
+button, input, select { font: inherit; }
+.rail { height: 100dvh; position: sticky; top: 0; display: flex; flex-direction: column; padding: 25px 13px 14px; background: #eef1eb; border-right: 1px solid #d1d9d1; overflow: auto; }
+.identity { display: flex; align-items: center; gap: 9px; margin: 0 8px 26px; }
+.identity img { width: 43px; height: 43px; }
+.identity strong, .identity small { display: block; }
+.identity strong { font-size: 19px; letter-spacing: -.55px; line-height: 24px; }
+.identity small, .rail h2, .rail-end label { font-size: 11px; color: #5d706d; }
+.rail h2 { margin: 21px 10px 6px; font-weight: 590; }
+#chapters button { display: flex; gap: 11px; align-items: center; width: 100%; border-radius: 8px; min-height: 35px; padding: 5px 10px; text-align: left; font-size: 13px; }
+#chapters button > span { min-width: 19px; color: #637a74; font: 11px/1.4 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+#chapters .nav-overview { font-weight: 620; padding-block: 9px; }
+#chapters button:hover, .restart:hover { background: #e1e8df; }
+#chapters button[aria-current="step"] { background: #d7e4db; color: #1c4942; font-weight: 600; }
+.rail-end { display: grid; gap: 7px; margin-top: auto; padding: 25px 7px 0; }
+.rail-end select { width: 100%; min-height: 32px; border: 1px solid #c5cfc6; background: #f7f8f5; color: #354944; border-radius: 7px; font-size: 12px; padding-inline: 6px; }
+.restart { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; font-size: 12px; color: #465e56; border-radius: 6px; }
+.restart svg { width: 13px; }
+.rail :focus-visible, #overview :focus-visible { outline: 2px solid #2f7067; outline-offset: 2px; }
+main { min-width: 0; }
+#overview { min-height: 100dvh; padding: clamp(10px,2.4vw,36px); display: flex; flex-direction: column; justify-content: center; align-items: center; background: #e9ede6; }
+.atlas { width: 100%; max-width: 1380px; overflow: auto; border-radius: 14px; box-shadow: 0 2px 12px #354c4121; }
+#journey { width: 100%; height: auto; min-width: 720px; }
+.atlas-foot { width: 100%; max-width: 1380px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; color: #4d615c; font-size: 12px; }
+.atlas-foot button { padding: 8px 13px; border-radius: 9px; background: #274d4e; color: white; display: inline-flex; align-items: center; gap: 8px; }
+.atlas-foot svg { width: 15px; }
+@media (min-width: 900px) and (min-height: 610px) {
+  .atlas, .atlas-foot { max-width: min(1380px,calc((100dvh - 132px) * 1.47368)); }
+}
+.studio { --anchor: clamp(64px,29vh,320px); }
+.studio[data-large="true"] { --anchor: clamp(45px,calc((100dvh - 490px) * .39),175px); }
+.stage { transition: top 220ms var(--ease); }
+.studio .macmenu { gap: 16px; }
+.studio .status-item img { filter: invert(1); height: 18px; width: 18px; }
+.studio .appname { font-size: 14px; letter-spacing: -.02em; }
+.studio .appname img { width: 25px; height: 25px; }
+.studio #status-menu { position: absolute; top: 29px; right: 83px; }
+.studio .windowbar, .studio .actionstrip { padding-inline: var(--pane-gutter); }
+.studio .shortlink svg { width: 16px; }
+#return-hint { position: absolute; inset: auto 0 30px; text-align: center; }
+#return-hint button { padding: 7px 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 20px; color: white; background: #222e37aa; backdrop-filter: blur(16px); font-size: 13px; }
+#return-hint kbd { opacity: .85; }
+@media (max-width: 1070px) { body { grid-template-columns: 173px minmax(0,1fr); } .rail { padding-inline: 8px; } }
+@media (max-width: 850px) {
+  body { display: block; }
+  .rail { position: relative; height: auto; display: grid; grid-template-columns: minmax(0,1fr) auto; padding: 6px 9px; gap: 4px; border-width: 0 0 1px; }
+  .identity, .rail h2, .rail-end label, .restart { display: none; }
+  #chapters { display: flex; align-items: center; overflow: auto; scrollbar-width: none; }
+  #chapters button { white-space: nowrap; width: auto; min-height: 30px; padding: 3px 8px; font-size: 12px; }
+  #chapters button span { display: none; }
+  .rail-end { margin: 0; padding: 0; display: flex; align-items: center; }
+  .rail-end select { width: 98px; min-height: 29px; }
+  #overview, .studio { min-height: calc(100dvh - 48px); } .studio { height: calc(100dvh - 48px); }
+  #journey { min-width: 850px; }
+}
+@media (max-height: 630px) { .studio[data-large="true"] { --anchor: 41px; } }
+@media (prefers-reduced-motion: reduce) { .stage { transition: none; } }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Dessein — Unison</title>
+  <defs>
+    <linearGradient id="cobalt" x1=".12" x2=".83" y2="1">
+      <stop stop-color="#2f55a0"/><stop offset=".5" stop-color="#24448e"/><stop offset="1" stop-color="#192e66"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".08" y1=".2" x2=".95" y2=".76">
+      <stop stop-color="#a0dcfa"/><stop offset=".41" stop-color="#b6d4fc"/><stop offset=".75" stop-color="#728ccf"/><stop offset="1" stop-color="#8d9edb"/>
+    </linearGradient>
+    <linearGradient id="middle" x1="0" y1=".1" x2="1" y2=".9">
+      <stop stop-color="#83b4ef"/><stop offset=".37" stop-color="#b3c7fa"/><stop offset=".72" stop-color="#6879c4"/><stop offset="1" stop-color="#a4b2eb"/>
+    </linearGradient>
+    <linearGradient id="out" x1=".04" y1="1" x2=".91" y2=".16">
+      <stop stop-color="#f3e7f6"/><stop offset=".40" stop-color="#ccd4fa"/><stop offset=".63" stop-color="#f2f3ff"/><stop offset="1" stop-color="#fffcef"/>
+    </linearGradient>
+  </defs>
+  <rect x="11" y="12" width="106" height="106" rx="24" fill="#17234a" opacity=".15"/>
+  <rect x="11" y="10" width="106" height="106" rx="24" fill="url(#cobalt)"/>
+  <path d="M29 33c16-2 27 5 38 17 11 11 16 13 33 10v12c-18 4-31 1-43-13-10-11-16-15-28-14Z" fill="url(#top)"/>
+  <path d="M29 56c12-2 21-1 32 4 16 8 24 7 39 0v12c-15 9-28 10-45 3-9-4-16-8-26-6Z" fill="url(#middle)"/>
+  <path d="M29 83c17 1 23-6 35-15 10-8 21-10 36-8v12c-13-1-19 0-29 8-15 12-25 17-42 16Z" fill="url(#out)"/>
+  <path d="M29 33.3c16-2 27 5 38 17" fill="none" stroke="#d8f4ff" stroke-width=".7" opacity=".76"/>
+  <path d="M29 83.2c17 1 23-6 35-15 10-8 21-10 36-8" fill="none" stroke="#fffdf8" stroke-width=".85"/>
+</svg>

@@ -1,0 +1,33 @@
+[package]
+name = "dessein"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+
+[features]
+verify = ["objc2-app-kit/NSEvent", "objc2-app-kit/NSGraphicsContext"]
+
+[build-dependencies]
+cc = "1"
+tauri-build = { version = "~2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "~2.12.7", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zstd = { version = "0.13", default-features = false }
+libc = "0.2"
+uuid = { version = "1", features = ["v4", "serde"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "native-tls-no-alpn"] }
+tokio = { version = "1", features = ["time", "macros", "sync"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6.2"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSAccessibility", "NSAnimation", "NSAnimationContext", "NSGraphics", "NSPasteboard", "NSResponder", "NSScreen", "NSView", "NSWindow", "NSWorkspace", "objc2-quartz-core"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSURL"] }
+objc2-quartz-core = { version = "0.3.2", default-features = false, features = ["CALayer", "CAMediaTimingFunction"] }
+security-framework = "3.7"
+
+[profile.release]
+strip = true

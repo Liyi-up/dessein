@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Nitore · 折字 N</title>
+  <defs>
+    <linearGradient id="slate" x1=".15" x2=".85" y2="1"><stop stop-color="#484a57"/><stop offset=".49" stop-color="#30313b"/><stop offset="1" stop-color="#1c1d25"/></linearGradient>
+    <linearGradient id="linen" x1=".12" y1=".05" x2=".9" y2="1"><stop stop-color="#fff9e3"/><stop offset=".54" stop-color="#e8dfc8"/><stop offset="1" stop-color="#cdc2ac"/></linearGradient>
+    <linearGradient id="under" x1=".23" y1=".06" x2=".8" y2=".98"><stop stop-color="#8a8599"/><stop offset=".35" stop-color="#b7b3c5"/><stop offset=".7" stop-color="#e1dfe6"/><stop offset="1" stop-color="#9a95a7"/></linearGradient>
+    <linearGradient id="end" x1=".15" y1=".06" x2=".84" y2=".94"><stop stop-color="#fff8e4"/><stop offset=".48" stop-color="#e8e0cc"/><stop offset="1" stop-color="#c4bba9"/></linearGradient>
+  </defs>
+  <rect x="11" y="12" width="106" height="106" rx="24" fill="#161720" opacity=".15"/>
+  <rect x="11" y="10" width="106" height="106" rx="24" fill="url(#slate)"/>
+  <path d="m29 93 2-59 15-5 36 44 1-40 14-4-1 61-15 5-35-44-1 40-14 4Z" fill="#12121b" opacity=".48" transform="translate(0 2)"/>
+  <path d="m44.1 29.8 2.8.5L91.8 84l-10 10.2L32 34.5Z" fill="url(#under)"/>
+  <path d="m38.7 33.2 5.9-3 7.3 8.7-7.1 7.3Z" fill="#817e8c" opacity=".42"/>
+  <path d="M31.2 35.9q.1-2.1 2.2-2.7l12.9-3.7-1.5 59.8q0 2.1-2 2.7l-11.5 3.4q-2 .6-2-1.6Z" fill="url(#linen)"/>
+  <path d="m81 92.6 1.6-58q0-2.2 2.3-2.8l11.5-3q1.9-.5 1.8 1.4l-1.8 58.7q-.1 2.1-2.1 2.7L83 94.8q-2.1.6-2-2.2Z" fill="url(#end)"/>
+  <path d="m30.3 92.9 1.7-56.7q.1-1.8 1.7-2.3l10.6-3m38 59.3 1.4-55.4q.1-1.5 1.5-1.9l10.3-2.7" fill="none" stroke="#fffbea" stroke-linecap="round" stroke-width=".68" opacity=".94"/>
+</svg>

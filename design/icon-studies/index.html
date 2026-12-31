@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dessein · 图标对照</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px/1.45 -apple-system, BlinkMacSystemFont, sans-serif; background: light-dark(#f5f4f0,#242528); color: light-dark(#232628,#f1f1ed); }
+    * { box-sizing: border-box; }
+    body { max-width: 1110px; margin: 0 auto; padding: clamp(24px,6vw,78px) clamp(20px,4vw,48px); }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; border-bottom: 1px solid light-dark(#d8d7d2,#414449); padding-bottom: 15px; }
+    h1 { font-size: 30px; font-weight: 640; letter-spacing: -.04em; margin: 0; }
+    header span, p { color: light-dark(#626360,#b5b7b3); font-size: 13px; }
+    main { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px 16px; margin-top: 34px; }
+    article { min-width: 0; text-align: center; }
+    article a { display: block; width: min(100%,196px); margin: 0 auto; border-radius: 24px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    img { width: 100%; display: block; }
+    h2 { font-size: 19px; font-weight: 600; margin: 14px 0 4px; }
+    h2 b { font-weight: 500; margin-right: 9px; color: light-dark(#6a6c69,#b3b4b0); }
+    p { margin: 0; }
+    .pair { display: inline-flex; gap: 1px; margin-top: 22px; overflow: hidden; border-radius: 8px; }
+    .pair span { width: 48px; height: 31px; display: grid; place-items: center; color: #242729; background: #e0e0dc; }
+    .pair span + span { color: #f4f5f2; background: #34373a; }
+    .pair span::before { content: ""; width: 18px; height: 18px; background-color: currentColor; mask: url("menu-marks.svg") var(--offset,0px) 0 / 72px 18px no-repeat; }
+    @media (max-width: 760px) { main { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 390px) { main { gap: 26px 8px; } body { padding-inline: 12px; } h2 { font-size: 17px; } }
+  </style>
+</head>
+<body>
+  <header><h1>Dessein</h1><span>图标对照 · macOS</span></header>
+  <main>
+    <article>
+      <a href="fold.svg" aria-label="放大 A 折字"><img src="fold.svg" alt="石墨底色上，一条象牙白色带折成字母 A"></a>
+      <h2><b>A</b>折字</h2><p>把名字折成一个记号</p>
+      <div class="pair" role="img" aria-label="浅、深菜单栏中的折字"><span></span><span></span></div>
+    </article>
+    <article style="--offset:-18px">
+      <a href="lens.svg" aria-label="放大 B 对焦"><img src="lens.svg" alt="一枚浅青色光学镜片，把穿过的细线聚在墨点上"></a>
+      <h2><b>B</b>对焦</h2><p>把模糊的意图看清</p>
+      <div class="pair" role="img" aria-label="浅、深菜单栏中的对焦"><span></span><span></span></div>
+    </article>
+    <article style="--offset:-36px">
+      <a href="proof.svg" aria-label="放大 C 校样"><img src="proof.svg" alt="纸色底上的黑色笔尖，落下一道朱红校样线"></a>
+      <h2><b>C</b>校样</h2><p>保留原意，改准一笔</p>
+      <div class="pair" role="img" aria-label="浅、深菜单栏中的校样"><span></span><span></span></div>
+    </article>
+    <article style="--offset:-54px">
+      <a href="unison.svg" aria-label="放大 D 合流"><img src="unison.svg" alt="钴蓝底上的三条带，在右侧收成一条亮线"></a>
+      <h2><b>D</b>合流</h2><p>几路想法，收成一句</p>
+      <div class="pair" role="img" aria-label="浅、深菜单栏中的合流"><span></span><span></span></div>
+    </article>
+  </main>
+</body>
+</html>

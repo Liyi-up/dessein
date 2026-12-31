@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Dessein G · 回车</title>
+  <defs>
+    <linearGradient id="base" x1=".15" y1="0" x2=".82" y2="1">
+      <stop stop-color="#f5f0df"/><stop offset=".55" stop-color="#e2deca"/><stop offset="1" stop-color="#c2bea9"/>
+    </linearGradient>
+    <linearGradient id="well" x1=".1" y1="0" x2=".6" y2="1"><stop stop-color="#746d5d"/><stop offset=".32" stop-color="#b8b29c"/><stop offset="1" stop-color="#fffae7"/></linearGradient>
+    <linearGradient id="skirt" x1="0" y1=".56" x2=".96" y2=".34"><stop stop-color="#a73a23"/><stop offset=".16" stop-color="#c74d29"/><stop offset=".68" stop-color="#a63e27"/><stop offset=".91" stop-color="#863322"/><stop offset="1" stop-color="#712f22"/></linearGradient>
+    <linearGradient id="cap" x1=".15" y1="0" x2=".72" y2="1"><stop stop-color="#ffac77"/><stop offset=".27" stop-color="#f98b56"/><stop offset=".72" stop-color="#e97240"/><stop offset="1" stop-color="#fa8e52"/></linearGradient>
+    <linearGradient id="lip" x1=".1" y1=".05" x2=".9" y2=".8"><stop stop-color="#ffe6be"/><stop offset=".46" stop-color="#ffa56e"/><stop offset="1" stop-color="#be552f"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#413526" stop-opacity=".74"/><stop offset=".55" stop-color="#6d604a" stop-opacity=".43"/><stop offset="1" stop-color="#7a6d58" stop-opacity="0"/></radialGradient>
+    <path id="opening" d="m66 85 110-17q12-2 15 10l13 78q2 12-10 14l-55 9q-10 2-12-8l-3-15-42 6q-12 2-14-10l-11-54q-2-11 9-13Z"/>
+    <path id="face" d="m68 79 103-16q11-2 13 9l10 58q1 9-8 11l-53 8q-8 1-10-7l-3-15-41 6q-9 2-10-7l-9-37q-2-9 8-10Z"/>
+    <path id="arrow" d="m158 85 2 12q1 7-6 8l-36 6m8-13-11 14 15 9"/>
+  </defs>
+  <path fill="url(#base)" d="M86 22h84c24 0 39 2 50 14s14 26 14 50v84c0 24-2 39-14 50s-26 14-50 14H86c-24 0-39-2-50-14s-14-26-14-50V86c0-24 2-39 14-50s26-14 50-14Z"/>
+  <g transform="translate(-2 9)">
+    <ellipse cx="139" cy="165" rx="82" ry="35" fill="url(#shadow)" transform="rotate(-9 139 165)"/>
+    <use xlink:href="#opening" fill="url(#well)" stroke="url(#well)" stroke-width="11" stroke-linejoin="round"/>
+    <use xlink:href="#opening" fill="#514739" stroke="#746653" stroke-width="3"/>
+    <path fill="url(#skirt)" d="m61 87 10 42q1 7 9 6l39-6 3 15q2 9 12 8l51-8q12-1 10-12l-10-61 8 17 10 61q2 12-9 14l-55 9q-9 1-11-8l-4-15-41 6q-12 2-14-9l-9-48q-1-6 1-11Z"/>
+    <path fill="#9b432c" d="m118 126 5 1 4 17-3 5-5-18-38 6-2-3Z"/>
+    <use xlink:href="#face" fill="url(#cap)" stroke="url(#lip)" stroke-width="1.8" stroke-linejoin="round"/>
+    <use xlink:href="#arrow" fill="none" stroke="#b45c3e" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.1)"/>
+    <use xlink:href="#arrow" fill="none" stroke="#fff5d8" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

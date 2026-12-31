@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Dessein G2 · 折光</title>
+  <desc>一枚厚玻璃回车符，将穿过雾紫底板的光折向左侧。</desc>
+  <defs>
+    <path id="tile" d="M86 22h84c24 0 39 2 50 14s14 26 14 50v84c0 24-2 39-14 50s-26 14-50 14H86c-24 0-39-2-50-14s-14-26-14-50V86c0-24 2-39 14-50s26-14 50-14Z"/>
+    <path id="solid" d="M156 61q0-5 5-5h25q5 0 5 5v60c0 28-16 43-46 43h-24v20q0 5-4 2l-53-32q-4-2 0-5l53-42q4-3 4 2v19h22q13 0 13-13Z"/>
+    <clipPath id="frame"><use xlink:href="#tile"/></clipPath>
+    <clipPath id="inside"><use xlink:href="#solid"/></clipPath>
+    <linearGradient id="dusk" x1=".12" y1="0" x2=".82" y2="1">
+      <stop stop-color="#24283f"/><stop offset=".45" stop-color="#454258"/><stop offset=".75" stop-color="#665a69"/><stop offset="1" stop-color="#9b807f"/>
+    </linearGradient>
+    <radialGradient id="haze"><stop stop-color="#96aecb" stop-opacity=".68"/><stop offset=".55" stop-color="#aca8c2" stop-opacity=".28"/><stop offset="1" stop-color="#b6b0c1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#17172b" stop-opacity=".79"/><stop offset=".57" stop-color="#292237" stop-opacity=".48"/><stop offset="1" stop-color="#352e41" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cast"><stop stop-color="#ffddbb" stop-opacity=".84"/><stop offset=".24" stop-color="#f3d5cd" stop-opacity=".62"/><stop offset=".66" stop-color="#b7d0cd" stop-opacity=".22"/><stop offset="1" stop-color="#b6c5dd" stop-opacity="0"/></radialGradient>
+    <linearGradient id="crystal" x1=".29" y1=".03" x2=".66" y2=".98">
+      <stop stop-color="#f2fbff"/><stop offset=".23" stop-color="#b1b8d2"/><stop offset=".39" stop-color="#d4ccdf"/><stop offset=".55" stop-color="#74748e"/><stop offset=".68" stop-color="#667088"/><stop offset=".79" stop-color="#b5cdd6"/><stop offset=".93" stop-color="#f4e3d9"/><stop offset="1" stop-color="#bd9b9e"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".04" y1=".1" x2=".94" y2=".8">
+      <stop stop-color="#faf6ff"/><stop offset=".34" stop-color="#c3e9ec"/><stop offset=".65" stop-color="#687991"/><stop offset=".87" stop-color="#f0dddb"/><stop offset="1" stop-color="#f6f3eb"/>
+    </linearGradient>
+    <linearGradient id="depth" x1="0" y1="1" x2=".92" y2="0">
+      <stop stop-color="#d5b9b2"/><stop offset=".21" stop-color="#708d9e"/><stop offset=".58" stop-color="#52526e"/><stop offset=".82" stop-color="#9f9ab9"/><stop offset="1" stop-color="#eff8fa"/>
+    </linearGradient>
+    <linearGradient id="ripple" x1=".02" y1=".78" x2=".85" y2=".18">
+      <stop stop-color="#e1fffa" stop-opacity=".76"/><stop offset=".43" stop-color="#bfc1df" stop-opacity=".26"/><stop offset="1" stop-color="#a3b4d4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#tile" fill="url(#dusk)"/>
+  <g clip-path="url(#frame)">
+    <ellipse cx="75" cy="91" rx="149" ry="104" transform="rotate(-24 75 91)" fill="url(#haze)"/>
+    <ellipse cx="143" cy="162" rx="94" ry="33" transform="rotate(-13 143 162)" fill="url(#shade)"/>
+    <ellipse cx="131" cy="179" rx="65" ry="13" transform="rotate(-15 131 179)" fill="url(#cast)"/>
+  </g>
+  <g transform="rotate(-7 128 128)">
+    <use xlink:href="#solid" transform="translate(5 7)" fill="url(#depth)" stroke="#585365" stroke-width=".9"/>
+    <use xlink:href="#solid" transform="translate(3.3 4.5)" fill="url(#depth)"/>
+    <use xlink:href="#solid" fill="url(#crystal)" stroke="url(#edge)" stroke-width="1.8"/>
+    <g clip-path="url(#inside)">
+      <path fill="#eaf5ff" opacity=".67" d="M156 54h36l-5 8-26 2-1 50q-1 18-15 20l-25 3v-9l23-1q12 0 12-12Z"/>
+      <path fill="#333b56" opacity=".58" d="M187 63l5-7v67c-1 28-16 43-45 43h-27l-6-6 29-2c32-1 42-17 43-39Z"/>
+      <path fill="url(#ripple)" d="M52 159c43-18 77-19 113-39 16-9 24-22 32-39v20c-10 20-24 35-41 43-34 15-62 18-90 29Z"/>
+      <path fill="#efffff" opacity=".63" d="m63 149 56-43-5 13-40 32 39 23 7 13-59-33Z"/>
+      <path fill="none" stroke="#f8fbff" stroke-width="1.25" opacity=".85" d="m71 151 44-35m10 44h19c27 0 42-12 44-36"/>
+    </g>
+    <path fill="none" stroke="#fffaf2" stroke-width="1.8" stroke-linecap="round" opacity=".88" d="M159 70v-9q0-2 3-2h17"/>
+  </g>
+</svg>

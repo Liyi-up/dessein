@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Dessein G3 · 回车杆</title>
+  <desc>薄荷绿打字机上卷着三行字；金属拨杆掠过圆键，奶油色握柄把字车送回行首。</desc>
+  <defs>
+    <path id="tile" d="M86 22h84c24 0 39 2 50 14s14 26 14 50v84c0 24-2 39-14 50s-26 14-50 14H86c-24 0-39-2-50-14s-14-26-14-50V86c0-24 2-39 14-50s26-14 50-14Z"/>
+    <path id="paper" d="m87 63 74-3q8 0 10 9l9 45-85 8-11-51q-2-7 3-8Z"/>
+    <path id="rod" d="M184 116v18q0 14-14 18l-66 18"/>
+    <path id="grip" d="m111 153 6 24q1 4-3 5l-29 8q-3 1-6-1l-20-8q-4-2-1-6l13-16q2-3 4-4l30-8q5-1 6 6Z"/>
+    <g id="typekey"><ellipse rx="4.8" ry="3.8" cy=".9" fill="#526d5e"/><ellipse rx="4.5" ry="3.2" fill="#ede9c9"/><ellipse rx="3.4" ry="2.15" fill="#45564b"/></g>
+    <linearGradient id="chassis" x1=".08" y1="0" x2=".35" y2="1"><stop stop-color="#729582"/><stop offset=".46" stop-color="#89ad94"/><stop offset="1" stop-color="#a1c0a3"/></linearGradient>
+    <linearGradient id="enamel" x1=".11" y1="0" x2=".74" y2="1">
+      <stop stop-color="#c6e2ce"/><stop offset=".38" stop-color="#a8cbb6"/><stop offset=".8" stop-color="#80ad9c"/><stop offset="1" stop-color="#729d90"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#24473e" stop-opacity=".7"/><stop offset=".55" stop-color="#2d5148" stop-opacity=".38"/><stop offset="1" stop-color="#345a4b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vellum" x1=".1" y1="0" x2=".2" y2=".99">
+      <stop stop-color="#fffbdf"/><stop offset=".65" stop-color="#ece9cb"/><stop offset="1" stop-color="#bac7ad"/>
+    </linearGradient>
+    <linearGradient id="rubber" x1="0" y1="0" x2=".05" y2="1">
+      <stop stop-color="#27433c"/><stop offset=".17" stop-color="#354a3f"/><stop offset=".31" stop-color="#293831"/><stop offset=".76" stop-color="#172a26"/><stop offset="1" stop-color="#0c201d"/>
+    </linearGradient>
+    <linearGradient id="nickel" x1=".07" y1="0" x2=".28" y2="1">
+      <stop stop-color="#fcf7df"/><stop offset=".28" stop-color="#d3dbcc"/><stop offset=".43" stop-color="#f9ffed"/><stop offset=".62" stop-color="#a6b6a9"/><stop offset="1" stop-color="#748a7f"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1=".26" y1=".05" x2=".68" y2="1">
+      <stop stop-color="#fff9da"/><stop offset=".45" stop-color="#f8eac2"/><stop offset="1" stop-color="#ddcba2"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#tile" fill="url(#enamel)"/>
+  <ellipse cx="138" cy="136" rx="83" ry="23" fill="url(#shadow)" transform="rotate(3 138 136)"/>
+  <ellipse cx="139" cy="177" rx="65" ry="15" fill="url(#shadow)"/>
+  <ellipse cx="104" cy="186" rx="55" ry="11" fill="url(#shadow)" transform="rotate(-14 104 186)"/>
+  <path d="M77 119h94q6 0 8 6l13 40q3 9-5 11l-99 12q-7 1-9-5l-11-39Z" fill="#638572"/>
+  <path d="M77 118h94q6 0 8 6l13 39q2 8-6 9l-99 12q-7 1-9-5l-10-37Z" fill="url(#chassis)"/>
+  <path d="m99 145 73-6 10 28-76 9Z" fill="#708e79"/>
+  <g transform="rotate(-6 147 155)">
+    <use xlink:href="#typekey" x="114" y="150"/><use xlink:href="#typekey" x="128" y="150"/><use xlink:href="#typekey" x="142" y="150"/><use xlink:href="#typekey" x="156" y="150"/><use xlink:href="#typekey" x="170" y="150"/>
+    <use xlink:href="#typekey" x="120" y="161"/><use xlink:href="#typekey" x="134" y="161"/><use xlink:href="#typekey" x="148" y="161"/><use xlink:href="#typekey" x="162" y="161"/><use xlink:href="#typekey" x="176" y="161"/>
+  </g>
+  <use xlink:href="#paper" transform="translate(1 2.3)" fill="#638d7d"/>
+  <use xlink:href="#paper" fill="url(#vellum)"/>
+  <path fill="none" stroke="#796f58" stroke-width="3.2" d="m101 76 43-2m-42 9 52-3m-51 10 33-2"/>
+  <rect x="62" y="106" width="137" height="12" rx="5" fill="#677e70"/>
+  <rect x="72" y="96" width="109" height="30" rx="12" fill="url(#rubber)"/>
+  <path d="M82 102h86" stroke="#586654" stroke-width="1.4" opacity=".8"/>
+  <rect x="60" y="99" width="16" height="26" rx="5" fill="url(#rubber)"/>
+  <path fill="none" stroke="#526158" stroke-width="1.4" d="M64 103v17m4-18v19"/>
+  <rect x="177" y="98" width="13" height="28" rx="4" fill="#293d34"/>
+  <path d="m113 123 8 5 12-5" fill="none" stroke="#d8ddc4" stroke-width="2.4" stroke-linejoin="round"/>
+  <use xlink:href="#rod" transform="translate(1.5 5)" fill="none" stroke="#4b6a5c" stroke-width="11.5" stroke-linecap="round" opacity=".65"/>
+  <use xlink:href="#rod" fill="none" stroke="#4c6256" stroke-width="12" stroke-linecap="round"/>
+  <use xlink:href="#rod" transform="translate(0 -.7)" fill="none" stroke="url(#nickel)" stroke-width="9" stroke-linecap="round"/>
+  <path fill="none" stroke="#f7f7dd" stroke-width="1.5" stroke-linecap="round" d="m110 165 57-15q13-3 14-13"/>
+  <ellipse cx="184" cy="111" rx="10.5" ry="11.5" fill="#253b32"/>
+  <ellipse cx="184" cy="110" rx="7.8" ry="8.5" fill="url(#nickel)"/>
+  <path d="m181.5 112 5-4" stroke="#677a6c" stroke-width="1.3"/>
+  <use xlink:href="#grip" transform="translate(1 3.5)" fill="#837e64" stroke="#6d755d" stroke-width="1.4"/>
+  <use xlink:href="#grip" fill="url(#ivory)" stroke="#ede5c2" stroke-width=".9"/>
+  <path fill="none" stroke="#fffbe2" stroke-width="1.4" stroke-linecap="round" d="m63 176 11-15 27-7"/>
+  <path d="m102 158 1.1 4.7q.6 2.6-2 3.3l-14.5 3.8 4-6.3-3.2-1.8-7.5 11.1 12.2 6.5 1.8-3.2-6.2-3.3 14.2-3.7q6-1.5 4.6-7.4l-1.1-4.6Z" fill="#514f3f"/>
+</svg>

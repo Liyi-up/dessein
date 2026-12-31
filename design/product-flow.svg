@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Dessein：从一句想法，到可用提示词</title>
+  <desc id="desc">三条泳道分别是使用者、Dessein 和用户授权的宿主 Agent。快捷键可在浮窗或菜单栏修改。输入框从一行长到六行，超出后滚动。提交后由宿主生成，本机核对依据；复制正文回原应用。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#426eae" stroke-width="1.5"/></marker>
+    <marker id="softArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#667993" stroke-width="1.5"/></marker>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#182c46}
+      .small{font-size:15px;fill:#4b6178}.body{font-size:16px;fill:#425b75}.node{font-size:21px;font-weight:650}.lane{font-size:19px;font-weight:650}.code{font-family:Menlo,monospace;letter-spacing:.08em;font-size:14px;fill:#456e9a}.line{stroke:#426eae;stroke-width:2.2;fill:none;marker-end:url(#arrow)}.branch{stroke:#667993;stroke-width:2;stroke-dasharray:5 5;fill:none;marker-end:url(#softArrow)}.box{fill:#fff;stroke:#b6c9dd;stroke-width:1.5}.native{fill:#e3effc;stroke:#86aaca;stroke-width:1.5}.remote{fill:#e9f4f2;stroke:#90b6aa;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="900" rx="24" fill="#f5f8fc"/>
+  <text x="48" y="47" class="code">DESSEIN  /  01</text>
+  <text x="48" y="100" font-size="40" font-weight="700">从一句想法，到可用提示词</text>
+  <text x="48" y="134" class="body">唯一产物是改写后的提示词；方法、引用与宿主选择都服务于这一次改写。</text>
+  <g transform="translate(902,65)"><path d="M0 0h36" class="line"/><text x="49" y="5" class="small">主路径</text><path d="M0 35h36" class="branch"/><text x="49" y="40" class="small">可选操作</text></g>
+  <rect x="38" y="160" width="1124" height="515" rx="18" fill="#edf2f8" stroke="#d9e3ef"/>
+  <path d="M400 177v478m395-478v478" stroke="#d3deea" stroke-dasharray="4 6"/>
+  <text x="64" y="200" class="lane">使用者</text><text x="426" y="200" class="lane">Dessein · 本机</text><text x="820" y="200" class="lane">已授权的宿主 Agent</text>
+  <g fill="none" stroke="#426eae" stroke-width="2.2"><path d="M212 295v36"/><path d="M363 384h65"/><path d="M766 384h57"/><path d="M989 426v28q0 20-20 20H767"/><path d="M432 474h-69"/><path d="M212 515v50"/></g>
+  <g fill="#426eae"><path d="m207 324 5 8 5-8Zm213 55 9 5-9 5Zm395 0 9 5-9 5Zm-40 90-9 5 9 5Zm-405 0-9 5 9 5Zm-163 88 5 9 5-9Z"/></g>
+  <path d="M322 515v18q0 12 12 12h104q12 0 12 12v11" class="branch"/>
+  <path d="M361 258h66" class="branch"/>
+  <rect x="64" y="220" width="296" height="76" rx="13" class="box"/><text x="84" y="251" class="node">01　用快捷键唤出</text><text x="84" y="277" class="small">单行输入或粘贴，超出六行框内滚动</text>
+  <rect x="433" y="220" width="328" height="76" rx="13" class="box"/><text x="453" y="251" class="node">更改唤出快捷键</text><text x="453" y="277" class="small">默认 ⌃⌘P；从浮窗或菜单栏录制</text>
+  <text x="233" y="319" class="small">保留原文</text>
+  <rect x="64" y="336" width="296" height="89" rx="13" class="box"/><text x="84" y="370" class="node">02　点「优化提示词」</text><text x="84" y="399" class="small">首次确认宿主；此后记住选择</text>
+  <rect x="433" y="336" width="328" height="89" rx="13" class="native"/><text x="453" y="370" class="node">准备本次请求</text><text x="453" y="399" class="small">核对能力，选取适用的方法卡片　A</text>
+  <rect x="828" y="336" width="308" height="89" rx="13" class="remote"/><text x="848" y="370" class="node">03　只改写，不执行</text><text x="848" y="399" class="small">沿用宿主模型、推理配置及配额　B</text>
+  <rect x="433" y="437" width="328" height="78" rx="13" class="native"/><text x="453" y="468" class="node">04　校验返回内容</text><text x="453" y="496" class="small">提取正文；只接受可回查的依据　C</text>
+  <rect x="64" y="437" width="296" height="78" rx="13" class="box"/><text x="84" y="468" class="node">05　读优化后的正文</text><text x="84" y="496" class="small">不满意可改原文，再主动生成</text>
+  <rect x="64" y="571" width="296" height="77" rx="13" fill="#24558f"/><text x="84" y="602" font-size="21" font-weight="650" style="fill:#fff">06　复制并返回</text><text x="84" y="630" font-size="15" style="fill:#e2edff">只复制正文；回到原应用自行粘贴</text>
+  <rect x="433" y="571" width="328" height="77" rx="13" class="box"/><text x="453" y="602" class="node">展开这一次的改动依据</text><text x="453" y="630" class="small">改了哪句 → 为什么 → 来源原文</text>
+  <text x="821" y="570" class="code">COST BOUNDARY</text><text x="821" y="602" class="body">产品不代付，不暗中切换服务。</text><text x="821" y="630" class="small">本机发起 ≠ 模型一定在本机运行。</text>
+  <text x="48" y="725" font-size="25" font-weight="650">不成功，也有明确去向</text>
+  <g transform="translate(50,755)"><circle cx="14" cy="13" r="13" fill="#dae8f6"/><text x="9" y="18" class="code">A</text><text x="39" y="19" class="lane">没有可用宿主</text><text x="0" y="56" class="body">保留原文，选择或重新检测宿主。</text><text x="0" y="82" class="small">未授权前不发送输入，也不试跑模型。</text></g>
+  <g transform="translate(432,755)"><circle cx="14" cy="13" r="13" fill="#dae8f6"/><text x="9" y="18" class="code">B</text><text x="39" y="19" class="lane">超时、取消或配额耗尽</text><text x="0" y="56" class="body">回到原文，让用户决定是否重试。</text><text x="0" y="82" class="small">停止等待不保证宿主已停止计费。</text></g>
+  <g transform="translate(820,755)"><circle cx="14" cy="13" r="13" fill="#dae8f6"/><text x="9" y="18" class="code">C</text><text x="39" y="19" class="lane">缺依据 ≠ 没有正文</text><text x="0" y="56" class="body">正文可用就交付，并标明依据缺失。</text><text x="0" y="82" class="small">空结果、答非所求则不包装成成功。</text></g>
+  <path d="M48 865h1104" stroke="#d0dce9"/><text x="48" y="886" class="code">交互提案 · v0.2</text>
+</svg>

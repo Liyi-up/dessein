@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Dessein F · 凝露</title>
+  <defs>
+    <path id="tile" d="M86 22h84c24 0 39 2 50 14s14 26 14 50v84c0 24-2 39-14 50s-26 14-50 14H86c-24 0-39-2-50-14s-14-26-14-50V86c0-24 2-39 14-50s26-14 50-14Z"/>
+    <path id="drop" d="M138 46c-1 18 8 30 23 49 15 18 25 36 24 54-1 28-23 48-54 48-30 0-55-20-55-48 0-23 15-41 31-59 14-17 23-31 28-44q2-4 3 0Z"/>
+    <clipPath id="inside"><use xlink:href="#drop"/></clipPath>
+    <linearGradient id="slate" x1=".12" y1=".03" x2=".80" y2="1">
+      <stop stop-color="#152332"/><stop offset=".42" stop-color="#203746"/><stop offset=".76" stop-color="#33515d"/><stop offset="1" stop-color="#567679"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx=".55" cy=".56" r=".55">
+      <stop stop-color="#a5c7bf" stop-opacity=".53"/><stop offset=".62" stop-color="#84a8a5" stop-opacity=".19"/><stop offset="1" stop-color="#81b7b1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade"><stop stop-color="#081e2c" stop-opacity=".84"/><stop offset=".55" stop-color="#102d3a" stop-opacity=".47"/><stop offset="1" stop-color="#193340" stop-opacity="0"/></radialGradient>
+    <radialGradient id="caustic"><stop stop-color="#d8ffe9" stop-opacity=".89"/><stop offset=".22" stop-color="#b5f2da" stop-opacity=".54"/><stop offset=".6" stop-color="#87c8bf" stop-opacity=".25"/><stop offset="1" stop-color="#8bc3ba" stop-opacity="0"/></radialGradient>
+    <linearGradient id="water" x1=".24" y1=".09" x2=".72" y2=".99">
+      <stop stop-color="#f2ffff"/><stop offset=".13" stop-color="#a6ced1"/><stop offset=".32" stop-color="#56818e"/><stop offset=".52" stop-color="#1e4053"/><stop offset=".69" stop-color="#456e7d"/><stop offset=".84" stop-color="#a5d6d4"/><stop offset=".94" stop-color="#e2f9e9"/><stop offset="1" stop-color="#6095a0"/>
+    </linearGradient>
+    <linearGradient id="wall" x1=".14" y1="0" x2=".70" y2="1">
+      <stop stop-color="#e2fbff" stop-opacity=".76"/><stop offset=".48" stop-color="#89c3c9" stop-opacity=".15"/><stop offset="1" stop-color="#142d48" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="glint"><stop stop-color="#fffbea" stop-opacity=".96"/><stop offset=".32" stop-color="#defcec" stop-opacity=".82"/><stop offset="1" stop-color="#e2ffff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x1=".04" y1=".25" x2=".93" y2=".78">
+      <stop stop-color="#c3e9eb"/><stop offset=".46" stop-color="#91bdcb"/><stop offset=".86" stop-color="#456478"/><stop offset="1" stop-color="#d4efdf"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#tile" fill="url(#slate)"/>
+  <use xlink:href="#tile" fill="url(#ambient)"/>
+  <ellipse cx="134" cy="193" rx="79" ry="20" fill="url(#shade)"/>
+  <ellipse cx="145" cy="201" rx="45" ry="11" fill="url(#caustic)" transform="rotate(-7 145 201)"/>
+  <use xlink:href="#drop" fill="url(#water)"/>
+  <g clip-path="url(#inside)">
+    <path fill="url(#wall)" d="M137 42c-1 21-4 35-24 61-21 27-31 57-15 77-22-10-31-30-25-54 7-28 42-56 64-84Z"/>
+    <path fill="#123245" opacity=".56" d="M142 63c6 20 24 39 32 61 11 30-4 56-27 69 32-2 50-31 43-60-6-25-30-50-48-70Z"/>
+    <path fill="#e7ffff" opacity=".92" d="M132 65c-5 16-16 30-26 44-9 13-14 25-15 34-3-10 0-24 9-38 9-14 23-26 32-40Z"/>
+    <path fill="#f3fffb" opacity=".88" d="M168 164c-6 14-19 24-39 26 20 3 35-5 42-17 3-5 4-9 4-14-2 3-4 5-7 5Z"/>
+    <ellipse cx="144" cy="181" rx="26" ry="7" transform="rotate(-20 144 181)" fill="url(#glint)"/>
+    <path fill="none" stroke="#d1f1eb" stroke-width="1.1" opacity=".63" d="M143 72c12 23 37 46 37 71"/>
+  </g>
+  <use xlink:href="#drop" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+</svg>

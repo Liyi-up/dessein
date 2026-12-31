@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Dessein I · 闪标</title>
+  <defs>
+    <radialGradient id="screen" cx=".47" cy=".41" r=".77">
+      <stop stop-color="#36274e"/><stop offset=".58" stop-color="#2c203e"/><stop offset="1" stop-color="#21192b"/>
+    </radialGradient>
+    <pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height=".55" fill="#0c0c1c" opacity=".22"/>
+    </pattern>
+    <path id="case" d="M86 22h84c24 0 39 2 50 14s14 26 14 50v84c0 24-2 39-14 50s-26 14-50 14H86c-24 0-39-2-50-14s-14-26-14-50V86c0-24 2-39 14-50s26-14 50-14Z"/>
+    <path id="beam" d="M73 67h31v8h16v8h16v-8h16v-8h31v16h-23v8h-16v74h16v8h23v16h-31v-8h-16v-8h-16v8h-16v8H73v-16h23v-8h16V91H96v-8H73Z"/>
+  </defs>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use xlink:href="#case" fill="url(#screen)"/>
+    <use xlink:href="#case" fill="url(#scan)"/>
+    <use xlink:href="#beam" fill="#161322" transform="translate(0 4)"/>
+    <use xlink:href="#beam" fill="#c6fa9d"/>
+    <path fill="#e2ffbd" d="M73 67h31v3H73Zm79 0h31v3h-31ZM112 91h3v74h-3Z"/>
+    <path fill="#302542" d="M118 115h6v12h-6Zm14 0h6v12h-6Z"/>
+  </g>
+</svg>

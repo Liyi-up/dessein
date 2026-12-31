@@ -1,0 +1,84 @@
+.composer-tools { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.composer-tools .host { max-width: 35vw; }
+.context-chip { display: inline-flex; align-items: stretch; min-width: 0; color: var(--quiet); font-size: 12px; }
+.context-chip button { min-width: 0; padding: 4px 6px; }
+.context-chip button span, .recent-title-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.context-chip button span { max-width: 14em; }
+.context-chip :is(svg,img), .excerpt-origin img { width: 15px; height: 15px; flex: none; border-radius: 3px; }
+.context-chip[data-attached="true"] { border-radius: 999px; background: var(--wash); transition: background-color 120ms; }
+.context-chip[data-attached="true"]:has(> button:enabled):is(:hover,:focus-within) { background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.context-chip[data-attached="true"] > button:is(:hover,:active) { background: transparent; transform: none; }
+.context-chip[data-attached="true"] > :first-child { gap: 5px; padding: 3px 2px 3px 9px; border-radius: 999px 0 0 999px; }
+.context-chip .detach { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 0 999px 999px 0;
+  color: color-mix(in srgb, var(--ink) 76%, transparent); transition: color 120ms; }
+.context-chip .detach:enabled:is(:hover,:focus-visible) { color: var(--ink); }
+@media (forced-colors: active) { .context-chip[data-attached="true"] { outline: 1px solid ButtonBorder; } }
+.recent-pane h1:focus { outline: none; }
+.recent-list { margin-top: 8px; max-height: 248px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.recent-more { display: flex; margin: 5px auto 0; min-height: 27px; padding-inline: 11px; color: var(--link); font-size: 12px; }
+.recent-more svg { width: 12px; height: 12px; transform: rotate(90deg); }
+.recent-item { display: flex; width: 100%; padding: 8px; gap: 11px; border-radius: 9px; text-align: left; }
+.recent-item img { width: 27px; height: 27px; border-radius: 6px; }
+.recent-item > span { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-width: 0; }
+.recent-title { min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 560; }
+.recent-title-track { position: relative; display: block; width: max-content; max-width: 100%; }
+.recent-title-label { display: block; }
+.recent-title-repeat { position: absolute; top: 0; left: var(--title-stride); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .recent-title-track[data-loop] { animation-name: var(--title-loop, none); animation-delay: var(--title-wait, 450ms);
+    animation-timing-function: linear; animation-iteration-count: infinite; }
+  .recent-item:focus-visible { --title-wait: 0s; }
+  .recent-list[data-keyboard] .recent-item:enabled:focus-visible { --title-loop: recent-title-loop; }
+  @keyframes recent-title-loop {
+    from { max-width: none; transform: translateX(0); }
+    to { max-width: none; transform: translateX(calc(0px - var(--title-stride))); }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recent-list:not([data-keyboard]) .recent-item:enabled:hover { --title-loop: recent-title-loop; }
+}
+.recent-item small { color: var(--quiet); font-size: 11px; }
+.recent-item svg { width: 11px; color: var(--quiet); }
+.excerpt-origin { margin-block: 9px 6px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--quiet); }
+.excerpt-origin span { min-width: 0; max-height: 4.5em; overflow: auto; overflow-wrap: anywhere; }
+.excerpt-wait { min-height: 62px; }
+.excerpt-reading { display: flex; align-items: center; gap: 7px; min-height: inherit; padding: 10px 12px;
+  border-radius: 9px; background: var(--paper); color: var(--quiet); font-size: 12px; }
+.excerpt-reading svg { width: 15px; height: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .excerpt-reading svg { animation: excerpt-read 1s ease-in-out infinite alternate; }
+  @keyframes excerpt-read { from { opacity: .45; } to { opacity: 1; } }
+}
+.excerpt-text { margin: 0; padding: 10px 12px; max-height: 320px; min-height: 24px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 -apple-system,BlinkMacSystemFont,sans-serif; color: var(--ink); background: var(--paper); border-radius: 9px; }
+.excerpt-text:focus-visible, .excerpt-origin span:focus-visible, .consent-draft summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.consent-draft { margin: 8px 0; }
+.consent-draft summary { cursor: pointer; padding: 3px 0; font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.consent-draft strong { font-weight: 590; color: var(--ink); padding-right: 8px; }
+.consent-draft[open] summary span { display: none; }
+.draft-preview { margin: 4px 0; max-height: 78px; overflow: auto; font: inherit; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.consent-source { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 12px; }
+.consent-source img { width: 15px; height: 15px; border-radius: 3px; }
+.consent-source span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.remove-reference { width: 26px; height: 26px; padding: 0; flex: none; }
+.excerpt-tools, .scope-caption { display: flex; align-items: center; gap: 7px; margin: 2px 0 4px; }
+.excerpt-tools small, .scope-caption small, .scope-part small, .scope-gap { color: var(--quiet); font-size: 11px; }
+.scope-switch { font-size: 12px; color: var(--link); }
+.scope-switch svg, .reread svg { width: 14px; height: 14px; }
+.reread { margin-left: auto; width: 28px; height: 28px; }
+.reread[aria-busy="true"] svg { animation: scan-turn .85s linear infinite; }
+.read-delta[data-changed="true"]::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--link); }
+.pane p.scope-note, .scope-gap { margin: 2px 0 5px; color: var(--quiet); font-size: 11px; }
+.scope-caption { justify-content: space-between; }
+.scope-list { max-height: 320px; overflow: auto; overscroll-behavior: contain; border-radius: 9px; background: var(--paper); scrollbar-width: thin; }
+.scope-part { display: flex; align-items: flex-start; gap: 9px; padding: 8px 12px; font-size: 13px; line-height: 1.6; cursor: pointer; }
+.scope-part input { flex: none; margin: 4px 0 0; accent-color: var(--link); }
+.scope-part span { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.scope-part small, .scope-gap { display: block; }
+.scope-part:has(:checked) { background: color-mix(in srgb, var(--link) 6%, transparent); }
+.scope-part:has(:disabled) { cursor: default; }
+.scope-turn + .scope-turn { border-top: 1px solid var(--divider); }
+.scope-gap { padding: 3px 12px; text-align: center; }
+@media (max-width: 450px) {
+  .composer-tools { gap: 1px; }
+  .composer-tools .host { max-width: 25vw; }
+}

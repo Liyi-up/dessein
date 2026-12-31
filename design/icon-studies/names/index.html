@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>折字 · 三组命名提案</title>
+  <style>
+    :root { color-scheme: light dark; --sheet: #f4f3ef; --ink: #272926; --note: #565c57; --edge: #d4d5cf; background: var(--sheet); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --sheet: #242624; --ink: #f4f4ef; --note: #c4c6be; --edge: #494d49; } }
+    * { box-sizing: border-box; } body { max-width: 1040px; margin: auto; padding: 34px clamp(20px, 4vw, 46px); }
+    header, footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    header { border-bottom: 1px solid var(--edge); padding-bottom: 12px; } footer { border-top: 1px solid var(--edge); padding-top: 13px; }
+    h1, h2, p { margin: 0; } h1 { font-size: 23px; font-weight: 580; } header p, .origin, footer, .links { font-size: 14px; color: var(--note); }
+    main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 28px 0 38px; }
+    article { text-align: center; } .icon { display: block; width: min(100%, 210px); margin: auto; border-radius: 23%; }
+    img { width: 100%; height: auto; display: block; } h2 { font-size: 34px; font-weight: 550; letter-spacing: -.035em; line-height: 1.2; }
+    .origin { margin: 7px 0 12px; } .claim { font-size: 16px; } .links { margin: 13px 0 0; }
+    a { color: inherit; text-underline-offset: 3px; } a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    @media(max-width: 720px) { main { grid-template-columns: 1fr; gap: 30px; } .icon { width: 164px; } }
+  </style>
+</head>
+<body>
+  <header><h1>折字，三种名字</h1><p>提示词编辑器 · 命名提案</p></header>
+  <main>
+    <article>
+      <a class="icon" href="nitore.svg"><img src="nitore.svg" width="1024" height="1024" alt="Nitore：象牙色纸带折成 N，中间一折露出灰紫色背面"></a>
+      <h2 lang="it">Nitore</h2>
+      <p class="origin">意大利语 · 行文的清晰与雅致</p>
+      <p class="claim">还是你的意思，只是说得更清楚。</p>
+      <p class="links"><a href="https://www.treccani.it/vocabolario/nitore/">Treccani 释义</a></p>
+    </article>
+    <article>
+      <a class="icon" href="../fold.svg"><img src="../fold.svg" width="1024" height="1024" alt="Atilda：参考图中的折叠 A，米白色正面、灰紫色背面"></a>
+      <h2 lang="es">Atilda</h2>
+      <p class="origin">西班牙语 · 加上字母符号，修整</p>
+      <p class="claim">像补上一笔重音，让话落在对的地方。</p>
+      <p class="links"><a href="https://www.spanishdict.com/translate/atilda">SpanishDictionary 释义</a></p>
+    </article>
+    <article>
+      <a class="icon" href="pliure.svg"><img src="pliure.svg" width="1024" height="1024" alt="Pliure：纸带翻面折成有一个开口留白的字母 P"></a>
+      <h2 lang="fr">Pliure</h2>
+      <p class="origin">法语 · 纸张的折痕</p>
+      <p class="claim">材料没换，只把想法折出了结构。</p>
+      <p class="links"><a href="https://www.dictionnaire-academie.fr/article/A9P2910">法兰西学院释义</a></p>
+    </article>
+  </main>
+  <footer><p>公开网页初筛不等于商标或域名可用。</p><a href="comparison.png">查看整张对照图</a></footer>
+</body>
+</html>

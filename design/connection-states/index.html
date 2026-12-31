@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Dessein · 连接状态</title>
+  <link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="api" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-3 18"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 13h.2m3.8 0h8"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-1.4 1.4a3.5 3.5 0 0 0 5 5L14 15m2-2 1.4-1.4a3.5 3.5 0 0 0-5-5L10 9"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7.5M20 4v6h-6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  </svg>
+  <div class="desktop">
+    <div class="menu"><span><b>访达</b>　 文件　 编辑　 显示</span><button id="summon" aria-label="唤出 Dessein"><img src="../../art/tray.svg" alt=""></button><time>09:41</time></div>
+    <main class="stage">
+      <div class="window" id="window"><div id="content">
+        <header><img src="../../art/dessein.svg" alt=""><strong>Dessein</strong><span class="shortcut" aria-hidden="true"><svg><use href="#keyboard"/></svg>⌥⇧P</span><button id="esc" aria-label="隐藏浮窗">esc</button></header>
+        <section id="screen"></section>
+      </div></div>
+      <nav class="scenes" aria-label="预览情景">
+        <a href="#routes">本地启用</a><a href="#pending">待切换</a><a href="#gateway">网关启用</a><a href="#blank">未配置</a><a href="#issues">全部不可用</a>
+      </nav>
+    </main>
+  </div>
+  <template id="brands"><img data-id="codex" src="../connections/brand/codex.png" alt=""><img data-id="claude" src="../connections/brand/claude.png" alt=""><img data-id="deepseek" src="../connections/brand/deepseek.png" alt=""><img data-id="gemini" src="../connections/brand/gemini.png" alt=""><img data-id="magpie" src="../magpie-connect/magpie.png" alt=""></template>
+  <span id="announce" class="sr" aria-live="polite"></span>
+  <script src="states.js"></script>
+</body>
+</html>

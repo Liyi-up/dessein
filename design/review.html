@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dessein · 产品交互设计稿</title>
+  <link rel="icon" type="image/svg+xml" href="../art/dessein.svg">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="composer.css">
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></g></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m6 9 3 3-3 3m6 0h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 3.5h14v11l-5 5H5zM14 19.5v-5h5M8 8h8M8 11h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header class="mast">
+  <div class="identity"><img class="brand" src="../art/dessein.svg" alt=""><strong>Dessein</strong></div>
+  <nav aria-label="评审内容"><button data-tab="demo" class="active" aria-current="page">交互稿</button><button data-tab="flow">产品流程</button><button data-tab="contract">宿主适配</button></nav>
+  <a class="version" href="index.html">打开高保真浮窗 ↗</a>
+</header>
+<main>
+<section id="demo" class="tabview">
+  <div class="scene">
+    <div class="topline"><span>macOS 桌面预览</span>
+      <details id="tray"><summary aria-label="Dessein 菜单" title="Dessein 菜单"><img src="../art/tray.svg" width="18" height="18" alt=""><span aria-hidden="true">⌄</span></summary>
+        <div class="traymenu"><button data-action="reopen">打开 Dessein <kbd data-combo></kbd></button><button data-action="shortcut">设置快捷键…</button></div>
+      </details>
+    </div>
+    <div class="desk">
+      <div class="hostpaper" aria-hidden="true"><div class="paperhead"><i></i><i></i><i></i><b>工作笔记</b></div><div class="paperbody"><span>会议纪要</span><h2>本周访谈</h2><p>把讨论里重复出现的问题，整理成评审能直接使用的材料。</p><hr/><span>访谈摘录</span><p>回看记录，区分观察到的现象和我们自己的判断。</p><div class="ruling"></div></div></div>
+      <div class="floater" id="pad" role="region" aria-label="Dessein">
+        <header class="windowbar"><span class="appname">Dessein</span><div id="hostSlot"></div>
+          <button class="shortlink" data-action="shortcut" aria-label="更改唤出快捷键" title="更改唤出快捷键"><svg aria-hidden="true"><use href="#tune"/></svg>快捷键 <kbd data-combo></kbd></button>
+          <button class="dismiss" data-action="hide" aria-label="隐藏浮窗" title="隐藏浮窗 · Esc"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </header>
+        <div id="surface"></div>
+      </div>
+      <div class="returncard" id="outside" hidden></div>
+    </div>
+    <div class="scenebar"><span><i class="ind"></i> <span id="modeLabel" role="status">输入态</span></span><span>交互演示 · 不调用模型</span></div>
+  </div>
+  <aside class="inspector">
+    <div class="folio">Dessein <span>/</span> macOS</div>
+    <h1>把想法写成<br>能用的提示词。</h1>
+    <p>借土豆姐的公开方法改写，生成交给你自己的 Agent。用完，回到刚才的应用。</p>
+    <div class="route"><h2>走一遍交互</h2>
+      <button data-preview="input"><small>01</small><span>写下原意</span></button><button data-preview="working"><small>02</small><span>交给宿主</span></button><button data-preview="result"><small>03</small><span>拿到提示词</span></button><button data-preview="evidence"><small>04</small><span>核对改写依据</span></button>
+    </div>
+    <label class="scenario" for="scenario">模拟宿主返回</label>
+    <select id="scenario"><option value="standard">结构化返回，含依据</option><option value="plain">只有纯文本正文</option><option value="uncited">正文可用，引用无效</option><option value="timeout">等待超时</option><option value="invalid">没有可用正文</option><option value="missing">没有已授权宿主</option></select>
+    <div class="reviewtools"><button id="sample">填入访谈示例</button><button id="material" aria-pressed="false">减少透明度</button></div>
+    <p class="demotip">左侧为产品预览。试着粘贴一段长文，或点浮窗里的「快捷键」。返回内容为固定示例，不会发送你的文字。</p>
+  </aside>
+</section>
+<section id="flow" class="tabview doc" hidden>
+  <p class="folio">Dessein <span>/</span> 使用流程</p><h1>交付的是一句能用的指令。</h1>
+  <p>从用户按下快捷键，到回到原应用，沿蓝色箭头阅读。虚线是按需查看的解释，不是第二种工作模式。</p>
+  <a class="diagram" href="product-flow.svg" target="_blank" rel="noopener"><img src="product-flow.svg" alt="产品交付泳道图：输入、选取方法、宿主生成、校验、依据及复制返回；底部列出三类恢复路径。"></a>
+  <p><a href="product-flow.svg" target="_blank" rel="noopener">打开大图 ↗</a></p>
+  <h2>从设计稿到可交付版本</h2><ol class="gates"><li><strong>窗口手感</strong><span>已有原型实测唤出、拼音和焦点返回。下一步真机验证改键冲突、单行伸缩及系统玻璃材质。</span></li><li><strong>单宿主闭环</strong><span>原意 → 只改写一次 → 结果和证据分离 → 复制。确认没有产品侧模型账单。</span></li><li><strong>跨宿主验收</strong><span>同组真实草稿在不同能力组合盲评。先守住不改意、不编证据，再决定支持哪些组合。</span></li></ol>
+</section>
+<section id="contract" class="tabview doc contract" hidden>
+  <p class="folio">Dessein <span>/</span> 执行边界</p><h1>模型属于宿主，体验属于 Dessein。</h1>
+  <p>「从哪个窗口唤出」不等于「让哪个 Agent 思考」。默认使用用户上次授权的宿主；首次或不可用时才需要选择。这里将 AFOG 暂按你说的“Agent 的强度”处理，不定义一个虚构的等级。</p>
+  <div class="contractGrid">
+    <article><b>01</b><h2>能调用，不代表能控制</h2><p>区分只读文本调用、结构化返回、模型可见性、推理力度可控性、上下文上限和能否真正取消。能力来自适配接口与验收，不从品牌名猜。</p></article>
+    <article><b>02</b><h2>模型与思考力度默认继承</h2><p>宿主能报告才显示具体模型；不报告就写「宿主管理」。仅当支持且用户主动选择，才覆盖推理力度。不因输入长而静默升级、调大预算或换供应商。</p></article>
+    <article><b>03</b><h2>同一个意图，两种交付</h2><p>能可靠输出结构时，单次返回正文、方法 ID 与改写片段。本地核对后再带出来源。纯文本或能力未知时，只送精简方法、只收正文；正文没有可信依据就明说。</p></article>
+    <article><b>04</b><h2>额度与数据边界清楚</h2><p>一次点击默认一次宿主请求；只发草稿和必要方法，不读剪贴板或当前应用内容。不用产品密钥兜底。本机 Agent 也可能调用云端；按其配置计费和处理数据。</p></article>
+  </div>
+  <h2>首批候选，不是兼容性承诺</h2>
+  <table><thead><tr><th>宿主形态</th><th>已有依据</th><th>可进入产品的条件</th></tr></thead><tbody>
+    <tr><td>Codex CLI</td><td>本机帮助列出临时运行、模型参数及输出结构约束。</td><td>验证仅文本、阻止工具执行、实际模型可见性，以及取消后的终态。</td></tr>
+    <tr><td>Orca / Hermes</td><td>Orca 有按会话发送和等待请求的接口；超时不等于已取消。</td><td>使用专用会话且能关联本次回复，确认工具隔离、模型和计费边界后才开放。</td></tr>
+    <tr><td>已有本地桥接 / 其他 CLI</td><td>本地地址本身不代表本地推理，也不说明模型、工具或结构化能力。</td><td>只接用户授权且能安全收发纯文本的适配器；达不到最低门槛时不开放。</td></tr>
+  </tbody></table>
+  <p class="footlink"><a href="design-notes.md">阅读交互规则、证据来源与验收清单 ↗</a></p>
+</section>
+</main>
+</body>
+</html>

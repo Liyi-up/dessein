@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Dessein G1 · 行首</title>
+  <desc>两行铅字之下，一枚墨黑的回车符落在朱红的左边界。</desc>
+  <defs>
+    <linearGradient id="stock" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#faf8f1"/><stop offset="1" stop-color="#eae8df"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#stock)" d="M86 22h84c24 0 39 2 50 14s14 26 14 50v84c0 24-2 39-14 50s-26 14-50 14H86c-24 0-39-2-50-14s-14-26-14-50V86c0-24 2-39 14-50s26-14 50-14Z"/>
+  <path fill="#272928" d="M54 65h76v8H54zm0 15h49v8H54z"/>
+  <path fill="#e04832" d="M54 116h5v76h-5Z"/>
+  <path fill="#202423" d="M165 65h31v71c0 19-10 30-31 30h-48v27l-52-40 52-42v25h42q6 0 6-6Z"/>
+</svg>

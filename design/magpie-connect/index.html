@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Dessein · Magpie 快速连接</title>
+  <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="connect.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m14.7 5.3-6.6 6.7 6.6 6.7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9.3 5.3 6.6 6.7-6.6 6.7"/></symbol>
+    <symbol id="knobs" viewBox="0 0 24 24"><path d="M4 7h6m5 0h5M4 17h2m5 0h9"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></symbol>
+    <symbol id="gateway" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.1M7 17h.1m8-10h2m-2 10h2"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4.5 9.5A8 8 0 1 1 5 16M4 4.5v5.7h5.7"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0m-17 4a11 11 0 0 1 14 0m-10.7 3.7a6 6 0 0 1 7.4 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="battery" viewBox="0 0 28 18"><rect x="1.5" y="3.5" width="22" height="11" rx="3"/><rect x="4" y="6" width="16" height="6" rx="1.2" fill="currentColor" stroke="none"/><path d="M26 7v4"/></symbol>
+  </defs>
+</svg>
+<main class="studio">
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="macbar">
+    <div class="macmenu" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.4 5.7c.8-1 1.3-2.4 1.2-3.7-1.2.1-2.6.8-3.5 1.8-.7.8-1.4 2.2-1.2 3.4 1.3.1 2.6-.6 3.5-1.5ZM20 17.2c-.5 1.3-.8 1.8-1.5 2.9-1 1.5-2.3 3.2-3.9 2.6-1.7-.7-2.4-.7-4.1 0-1.5.6-2.7-.8-3.7-2.3C4.2 16.5 3.9 11.6 5.5 9c1.2-1.9 3.2-3 5.2-2.6 1 .2 1.9.9 2.7.9.7 0 2-.9 3.3-1 1.5-.1 3 .5 4.1 1.8-3.5 2.1-3.1 7 .1 8.4z"/></svg><b>访达</b><span>文件</span><span>编辑</span><span>显示</span><span>前往</span></div>
+    <div class="menuextras">
+      <button id="tray" class="status-item" data-go="toggle" title="显示或收起 Dessein" aria-label="显示或收起 Dessein" aria-expanded="true"><img src="../../art/tray.svg" alt=""></button>
+      <svg aria-hidden="true"><use href="#wifi"/></svg><svg class="battery" aria-hidden="true"><use href="#battery"/></svg><time>09:41</time>
+    </div>
+  </div>
+  <div class="stage">
+    <section id="window" class="floater" data-open="true" aria-label="Dessein 连接设置">
+      <header class="windowbar">
+        <span class="appname"><img src="../../art/dessein.svg" alt="">Dessein</span>
+        <button class="dismiss" data-go="close" title="收起浮窗" aria-label="收起浮窗">esc</button>
+      </header>
+      <div id="clip"><div id="view">
+        <section class="pane" data-page="routes" hidden>
+          <h1 tabindex="-1">连接方式</h1>
+          <div class="group">
+            <button class="row" data-go="agents"><span class="tile"><svg><use href="#mac"/></svg></span><span class="copy"><strong>本地 Agent</strong><small id="agent-summary"></small></span><svg class="chevron"><use href="#next"/></svg></button>
+            <button class="row" data-go="providers"><span class="tile"><svg><use href="#gateway"/></svg></span><span class="copy"><strong>API 网关</strong><small id="gateway-summary"></small></span><svg class="chevron"><use href="#next"/></svg></button>
+          </div>
+        </section>
+        <section class="pane" data-page="providers">
+          <h1 tabindex="-1">API 网关</h1>
+          <div class="group">
+            <button class="row" data-go="discover"><img class="brand" src="magpie.png" alt=""><span class="copy"><strong>本机 Magpie</strong><small id="quick-summary">自动发现服务和模型</small></span><span id="quick-mark" class="mark" hidden></span><svg class="chevron"><use href="#next"/></svg></button>
+            <button class="row" data-go="manual"><span class="tile"><svg><use href="#knobs"/></svg></span><span class="copy"><strong>手动配置</strong><small id="manual-summary">使用其他 API 网关</small></span><span id="manual-mark" class="mark" hidden></span><svg class="chevron"><use href="#next"/></svg></button>
+          </div>
+        </section>
+        <section class="pane" data-page="magpie" hidden>
+          <div class="headline"><img class="brand" src="magpie.png" alt=""><div><h1 tabindex="-1">本机 Magpie</h1><p id="magpie-status" class="status" role="status"></p></div></div>
+          <div id="catalog" hidden>
+            <p id="model-warning" class="warning" hidden>上次使用的模型已不在目录中，请重新选择。</p>
+            <fieldset class="group models" aria-label="可用模型" id="models"></fieldset>
+          </div>
+          <div id="auth" hidden>
+            <label class="field" for="gateway-key">网关密钥</label>
+            <input type="password" id="gateway-key" autocomplete="off" spellcheck="false" placeholder="输入 Magpie 网关密钥">
+            <p id="key-error" class="warning" role="alert" hidden>密钥未通过，请重试。</p>
+          </div>
+        </section>
+        <section class="pane" data-page="manual" hidden>
+          <h1 tabindex="-1">手动配置</h1>
+          <form id="manual-form" autocomplete="off">
+            <label class="wide">完整端点<input name="endpoint" type="url" required spellcheck="false" placeholder="https://…/v1/chat/completions"></label>
+            <label>接口协议<select name="protocol"><option value="chat">OpenAI Chat Completions</option><option value="responses">OpenAI Responses</option><option value="messages">Anthropic Messages</option></select></label>
+            <label>模型 ID<input name="model" required spellcheck="false" placeholder="网关中的模型 ID"></label>
+            <label>连接名称（可选）<input name="name" placeholder="自定义网关"></label>
+            <label>API 密钥（可选）<input name="key" type="password" autocomplete="off" placeholder="无需鉴权可留空"></label>
+          </form>
+          <p id="manual-note" class="note" role="status"></p>
+        </section>
+        <section class="pane" data-page="agents" hidden>
+          <h1 tabindex="-1">本地 Agent</h1>
+          <fieldset class="agents" aria-label="本地 Agent">
+            <label><input type="radio" name="agent" value="Codex" checked><img src="../connections/brand/codex.png" alt=""><span>Codex</span></label>
+            <label><input type="radio" name="agent" value="Claude Code"><img src="../connections/brand/claude.png" alt=""><span>Claude Code</span></label>
+          </fieldset>
+        </section>
+        <footer class="actionstrip">
+          <button id="back-button" class="tool" data-go="back" aria-label="返回" title="返回"><svg><use href="#back"/></svg></button>
+          <span class="current" role="status"><span class="dot"></span><span id="current"></span></span>
+          <div class="actions"><button id="secondary" class="soft" hidden></button><button id="primary" class="act" hidden></button></div>
+        </footer>
+      </div></div>
+    </section>
+  </div>
+  <button id="summon" class="summon" data-go="toggle" hidden><img src="../../art/tray.svg" alt="">打开 Dessein</button>
+  <aside class="environment" aria-label="预览环境">
+    <label for="scenario"><svg aria-hidden="true"><use href="#knobs"/></svg>环境</label>
+    <select id="scenario" aria-label="切换预览环境">
+      <optgroup label="可用"><option value="normal">多个模型</option><option value="single">仅一个模型</option><option value="removed" disabled>上次模型已移除</option></optgroup>
+      <optgroup label="需要处理"><option value="auth">需要密钥</option><option value="stopped">尚未启动</option><option value="missing">未安装</option><option value="empty">没有模型</option><option value="forbidden">权限不足</option><option value="timeout">读取超时</option><option value="invalid">服务不匹配</option><option value="malformed">目录格式错误</option></optgroup>
+    </select>
+    <button id="sample-key" hidden>填入样例密钥</button>
+    <button id="restart" class="tool" aria-label="重新体验" title="重新体验"><svg><use href="#reset"/></svg></button>
+  </aside>
+  <template id="model-row"><label class="model"><span class="copy"><strong></strong><small></small></span><input type="radio" name="model"></label></template>
+</main>
+<script src="connect.js"></script>
+</body>
+</html>

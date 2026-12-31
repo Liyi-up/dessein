@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Dessein</title>
+  <link rel="icon" type="image/svg+xml" href="../art/dessein.svg">
+  <link rel="stylesheet" href="composer.css">
+  <link rel="stylesheet" href="desktop.css">
+  <script defer src="desktop.js"></script>
+</head>
+<body class="desktop">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m6 9 3 3-3 3m6 0h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v13c-3-1-5-1-8 1-3-2-5-2-8-1V5Zm8 1v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9.5h.1m3.8 0h.1m3.8 0h.1m3.8 0h.1M6 13h.1m3.8 0H18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 20 20"><path d="m4.5 10 3.4 3.6 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="back-arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="copy-pages" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="7" width="12" height="15" rx="2.5"/><path d="M15.8 7V4.6A2.6 2.6 0 0 0 13.2 2H6.6A2.6 2.6 0 0 0 4 4.6v10.8A2.6 2.6 0 0 0 6.6 18H8"/></g></symbol>
+    <symbol id="stop-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 12.2c0-2 1.5-3.2 1.7-3.4-1-1.5-2.6-1.8-3.3-1.9-1.4-.1-2.8.9-3.5.9-.8 0-1.9-.9-3.2-.8-1.7 0-3.3 1-4.1 2.5-1.7 3-.4 7.5 1.2 9.9.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.1-1.1 2.9-2.2c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.3-1-2.3-4.5ZM15.3 5.6c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.4.7-3.1 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3.1-1.5Z"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2.5 8.7a15 15 0 0 1 19 0M6 12.3a9.7 9.7 0 0 1 12 0m-8.6 3.5a4.1 4.1 0 0 1 5.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="battery" viewBox="0 0 30 20"><rect x="1" y="4" width="24" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="3" y="6" width="18" height="8" rx="1.5" fill="currentColor"/><path d="M27 8v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs></svg>
+  <div class="scene studio">
+    <div class="wallpaper" aria-hidden="true"></div>
+    <header class="macbar">
+      <div class="macmenu" aria-hidden="true"><svg><use href="#apple"/></svg><b>访达</b><span>文件</span><span>编辑</span><span>显示</span><span>前往</span><span>窗口</span><span>帮助</span></div>
+      <div class="menuextras">
+        <button id="tray" class="status-item" aria-label="Dessein 菜单" title="Dessein" aria-expanded="false" aria-haspopup="menu" aria-controls="app-menu"><img src="../art/tray.svg" alt=""></button>
+        <svg aria-hidden="true"><use href="#wifi"/></svg><svg class="battery" aria-hidden="true"><use href="#battery"/></svg><time aria-hidden="true">周一 09:41</time>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="floater" id="pad" role="region" aria-label="Dessein" data-open="true">
+        <header class="windowbar">
+          <span class="appname"><img src="../art/dessein.svg" alt="">Dessein</span>
+          <button class="shortlink" data-do="shortcut" aria-label="更改唤出快捷键" title="更改唤出快捷键"><svg aria-hidden="true"><use href="#keyboard"/></svg><kbd data-combo>⌃⌘P</kbd></button>
+          <button class="dismiss" data-do="hide" aria-label="隐藏浮窗" title="隐藏浮窗 · Esc">esc</button>
+        </header>
+        <div id="surface">
+          <section class="screen composer" id="input" aria-label="输入提示词">
+            <div class="textclip"><label class="sr-only" for="draft">想优化的提示词</label>
+              <textarea id="draft" rows="1" placeholder="写下想法，或粘贴原文…" spellcheck="false"></textarea>
+              <textarea id="measure" rows="1" tabindex="-1" aria-hidden="true" readonly></textarea>
+            </div>
+            <div class="actionstrip"><button class="hostchip" id="host-picker" data-menu="host-menu" aria-haspopup="menu" aria-controls="host-menu" aria-expanded="false" title="选择宿主"><svg aria-hidden="true"><use href="#terminal"/></svg><span id="host-name">Orca · Hermes</span><svg class="chev" aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button class="act" id="optimize" data-do="submit" aria-label="优化提示词" title="优化 · ↵　换行 · ⇧↵" disabled>优化 <kbd aria-hidden="true">↵</kbd></button>
+              <button class="iconbutton stop" id="stop" data-do="stop" aria-label="停止等待" title="停止等待" hidden><svg aria-hidden="true"><use href="#stop-square"/></svg></button>
+            </div>
+          </section>
+          <section class="screen" id="result" aria-labelledby="result-title" hidden>
+            <div class="reader">
+              <h2 class="sr-only" id="result-title" tabindex="-1">优化后的提示词</h2>
+              <div class="sheet">
+                <p>基于我提供的<span class="cited">本周访谈原始记录<sup>1</sup></span>，为产品组写一页周报。重点说明用户在做什么，以及卡在哪一步。</p>
+                <p>按问题归类，每个卡点附上<span class="cited">访谈原话或记录位置<sup>2</sup></span>，让读者能回到材料核对。</p>
+                <p>把受访者明确说过的事和你的推断分开写。材料不足的地方请注明，不补写结论。</p>
+              </div>
+              <div id="references" inert><div class="ref-clip"><ol>
+                <li><strong>从原始材料出发</strong><p lang="en">“Name the rawest material they would start from instead of what has already been digested for me.”</p><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/sharpen/SKILL.md#L10" target="_blank" rel="noopener noreferrer">sharpen · 第 10 行 ↗</a></li>
+                <li><strong>让结论可以核对</strong><p lang="en">“Say what, other than you or me, would show the result is right.”</p><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/sharpen/SKILL.md#L12" target="_blank" rel="noopener noreferrer">sharpen · 第 12 行 ↗</a></li>
+              </ol></div></div>
+            </div>
+            <div class="actionstrip result-tools">
+              <button class="iconbutton back" data-do="edit" aria-label="回到原文" title="回到原文"><svg aria-hidden="true"><use href="#back-arrow"/></svg></button>
+              <button class="disclosure" id="sources" aria-label="查看 2 条改写依据" aria-expanded="false" aria-controls="references"><svg aria-hidden="true"><use href="#note"/></svg>依据<span class="count">2</span><svg class="chev" aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button class="act iconbutton primary-icon" data-do="take" aria-label="复制并返回" title="复制并返回"><svg aria-hidden="true"><use href="#copy-pages"/></svg></button>
+            </div>
+          </section>
+          <section class="screen" id="shortcut" aria-labelledby="shortcut-title" hidden>
+            <div class="reader"><h2 id="shortcut-title" tabindex="-1">唤出快捷键</h2>
+              <button id="record" aria-pressed="false"><span>录制新组合</span><kbd id="pending-combo">⌃⌘P</kbd></button>
+              <p class="caption" id="key-hint" role="status"></p></div>
+            <div class="actionstrip"><button class="textbutton" data-do="default">恢复默认</button><div class="actions"><button class="soft" data-do="back">取消</button><button class="act" id="save-key" data-do="save" disabled>完成</button></div></div>
+          </section>
+          <section class="screen" id="unavailable" aria-labelledby="unavailable-title" hidden>
+            <div class="reader"><h2 id="unavailable-title" tabindex="-1">宿主暂不可用</h2></div>
+            <div class="actionstrip"><button class="iconbutton back" data-do="edit" aria-label="回到原文" title="回到原文"><svg aria-hidden="true"><use href="#back-arrow"/></svg></button><button class="act" data-menu="host-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="host-menu">选择宿主</button></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div id="app-menu" class="menu traymenu" role="menu" aria-label="Dessein 菜单" inert>
+      <button role="menuitem" data-do="summon">打开 Dessein<kbd data-combo>⌃⌘P</kbd></button>
+      <button role="menuitem" data-do="shortcut">设置快捷键…</button>
+    </div>
+    <div id="host-menu" class="menu" role="menu" aria-label="选择宿主" inert>
+      <button role="menuitemradio" aria-checked="true" data-host="Orca · Hermes"><span>Orca · Hermes</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+      <button role="menuitemradio" aria-checked="false" data-host="Codex CLI"><span>Codex CLI</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+    </div>
+    <span id="announcement" class="sr-only" role="status"></span>
+  </div>
+</body>
+</html>

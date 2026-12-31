@@ -1,0 +1,48 @@
+.agent-mark { display: inline-block; flex: none; width: 34px; height: 34px; border-radius: 8px; background: center / contain no-repeat; }
+.brand-codex { background-image: url("brand/codex.png"); }
+.brand-claude { background-image: url("brand/claude.png"); }
+.brand-deepseek { background-image: url("brand/deepseek.png"); }
+.brand-gemini { background-image: url("brand/gemini.png"); }
+.icon-tile:has(.agent-mark) { background: transparent; }
+.icon-tile .agent-mark { width: 31px; height: 31px; }
+.hostchip .agent-mark { width: 16px; height: 16px; border-radius: 4px; }
+.picker { container-type: inline-size; }
+.agent-strip {
+  --ready: #28634e; --muted: #545959; --locked: #79501f;
+  display: grid; grid-template-columns: repeat(4,minmax(0,92px)); justify-content: start;
+  gap: 8px; margin: 12px 0 7px;
+}
+.agent-option {
+  position: relative; display: grid; grid-template-rows: 53% 1fr; justify-items: center; align-items: start;
+  width: 100%; min-width: 0; aspect-ratio: 1; padding: 0 4px;
+  border: 1px solid color-mix(in srgb,var(--gink) 23%,transparent); border-radius: 11px;
+  font-size: clamp(10px,2.7cqi,12px); font-weight: 550; color: var(--gink);
+  background: color-mix(in srgb,var(--panel) 82%,transparent); transition: background-color 130ms, border-color 130ms;
+}
+.agent-option:enabled:not([aria-pressed="true"]):hover { background: var(--paper); }
+.agent-option[aria-pressed="true"] {
+  border-color: var(--focus); background: color-mix(in srgb,var(--paper) 86%,var(--focus));
+}
+.agent-option .agent-mark {
+  --mark-size: clamp(22px,8cqi,32px);
+  align-self: end; width: var(--mark-size); height: var(--mark-size); border-radius: 22%;
+}
+.agent-name { max-width: 100%; padding-top: 6px; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+.agent-indicator { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 14px; height: 14px; font-size: 11px; }
+.agent-indicator svg { width: 12px; height: 12px; }
+.agent-option[data-state="ready"] .agent-indicator { color: var(--ready); }
+.agent-option[aria-pressed="true"] .agent-indicator { color: var(--panel); background: var(--focus); border-radius: 50%; }
+.agent-option[aria-pressed="true"] .agent-indicator svg { stroke-width: 2.5; }
+.ready-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.agent-option:is([data-state="failed"],[data-state="missing"],[data-state="checking"]) { color: var(--muted); }
+.agent-option:is([data-state="failed"],[data-state="missing"],[data-state="checking"]) .agent-mark { filter: grayscale(1); opacity: .62; }
+.agent-option[data-state="login"] .agent-indicator { color: var(--locked); }
+@media (prefers-color-scheme: dark) {
+  .agent-strip { --ready: #8ad4b4; --muted: #c0c3c3; --locked: #ecc393; }
+}
+@container (max-width: 420px) {
+  .agent-option { grid-template-rows: 50% 1fr; padding-inline: 2px; border-radius: 9px; }
+  .agent-name { padding-top: 4px; }
+  .agent-indicator { top: 4px; right: 4px; width: 12px; height: 12px; }
+  .agent-indicator svg { width: 10px; height: 10px; }
+}

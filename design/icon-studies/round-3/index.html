@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dessein · 回车的五种画法</title>
+  <style>
+    :root { color-scheme: light dark; --paper: #f4f3ef; --ink: #252725; --muted: #575d58; --line: #d6d7d1; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: var(--paper); color: var(--ink); }
+    @media (prefers-color-scheme: dark) { :root { --paper: #242625; --ink: #f4f5f1; --muted: #c0c4bf; --line: #484b47; } }
+    * { box-sizing: border-box; } body { max-width: 1080px; margin: auto; padding: 28px clamp(18px, 4vw, 50px); }
+    header, footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 7px 24px; }
+    header { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    h1, h2, p { margin: 0; } h1 { font-size: 30px; font-weight: 620; letter-spacing: -.045em; }
+    h2 { margin-top: 3px; font-size: 22px; font-weight: 590; } h2 span { color: var(--muted); font-size: 16px; font-weight: 500; margin-right: .3em; }
+    header p, figcaption p, footer, .files { color: var(--muted); font-size: 14px; }
+    main { display: flex; justify-content: center; flex-wrap: wrap; margin: 23px 0 28px; row-gap: 28px; }
+    figure { flex: 0 0 33.333%; min-width: 0; text-align: center; margin: 0; padding: 0 8px; }
+    .hero { display: block; width: min(100%, 200px); margin: auto; border-radius: 22%; }
+    .hero img { width: 100%; height: auto; display: block; filter: drop-shadow(0 1.5px 1.5px #181d1b25); }
+    .samples { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 9px auto 5px; }
+    .strip { display: inline-flex; border-radius: 6px; overflow: hidden; }
+    .strip i { display: grid; place-items: center; width: 32px; height: 24px; background: #e2e4df; }
+    .strip i + i { background: #353939; } .strip i + i::after { filter: invert(1); }
+    .strip i::after { content: ""; width: 18px; height: 18px; background: url("menu-marks.svg") var(--offset) 0 / 90px 18px no-repeat; }
+    .files { font-size: 12px; } .files a + a { margin-left: 10px; }
+    a { color: inherit; text-underline-offset: 3px; } a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    footer { border-top: 1px solid var(--line); padding-top: 12px; }
+    @media(max-width: 740px) { figure { flex-basis: 50%; } }
+    @media(max-width: 490px) { figure { flex-basis: 100%; } .hero { width: 184px; } }
+  </style>
+</head>
+<body>
+  <header><h1>Dessein</h1><p>回车的五种画法</p></header>
+  <main>
+    <figure style="--offset:0px">
+      <a class="hero" href="line-start.png"><img width="1024" height="1024" src="line-start.png" alt="G1 行首：墨黑回车箭头，正指向一条朱红色页边线"></a>
+      <figcaption><h2><span>G1</span>行首</h2><p>箭头回到红色页边，另一种写法从这里起笔。</p></figcaption>
+      <div class="samples" aria-hidden="true"><img width="32" height="32" src="line-start.png" alt=""><span class="strip"><i></i><i></i></span></div>
+      <p class="files"><a href="line-start.svg">SVG 原稿</a><a download href="line-start.png">PNG</a></p>
+    </figure>
+    <figure style="--offset:-18px">
+      <a class="hero" href="refraction.png"><img width="1024" height="1024" src="refraction.png" alt="G2 折光：雾紫色底板上，一枚厚玻璃回车符把光折向左侧"></a>
+      <figcaption><h2><span>G2</span>折光</h2><p>同一束光折了个弯，原来的想法换一种表达。</p></figcaption>
+      <div class="samples" aria-hidden="true"><img width="32" height="32" src="refraction.png" alt=""><span class="strip"><i></i><i></i></span></div>
+      <p class="files"><a href="refraction.svg">SVG 原稿</a><a download href="refraction.png">PNG</a></p>
+    </figure>
+    <figure style="--offset:-36px">
+      <a class="hero" href="carriage.png"><img width="1024" height="1024" src="carriage.png" alt="G3 回车杆：薄荷绿打字机上，金属拨杆连着朝左的奶油色握柄"></a>
+      <figcaption><h2><span>G3</span>回车杆</h2><p>把字车拨回行首，像打字员一样另起一行。</p></figcaption>
+      <div class="samples" aria-hidden="true"><img width="32" height="32" src="carriage.png" alt=""><span class="strip"><i></i><i></i></span></div>
+      <p class="files"><a href="carriage.svg">SVG 原稿</a><a download href="carriage.png">PNG</a></p>
+    </figure>
+    <figure style="--offset:-54px">
+      <a class="hero" href="dogear.png"><img width="1024" height="1024" src="dogear.png" alt="G4 折页：米白纸稿翻出珊瑚色的背面，折成回车箭头"></a>
+      <figcaption><h2><span>G4</span>折页</h2><p>回车是从原稿上折出来的：纸没换，只改写法。</p></figcaption>
+      <div class="samples" aria-hidden="true"><img width="32" height="32" src="dogear.png" alt=""><span class="strip"><i></i><i></i></span></div>
+      <p class="files"><a href="dogear.svg">SVG 原稿</a><a download href="dogear.png">PNG</a></p>
+    </figure>
+    <figure style="--offset:-72px">
+      <a class="hero" href="ink-turn.png"><img width="1024" height="1024" src="ink-turn.png" alt="G5 回锋：一笔米白墨迹转向左侧，笔锋形成回车符"></a>
+      <figcaption><h2><span>G5</span>回锋</h2><p>笔锋转回来，像编辑回到刚写完的那句再改一笔。</p></figcaption>
+      <div class="samples" aria-hidden="true"><img width="32" height="32" src="ink-turn.png" alt=""><span class="strip"><i></i><i></i></span></div>
+      <p class="files"><a href="ink-turn.svg">SVG 原稿</a><a download href="ink-turn.png">PNG</a></p>
+    </figure>
+  </main>
+  <footer><p>小样：应用图标 32 pt，浅色与深色菜单栏 18 pt。</p><a href="comparison.png">整张对照图</a></footer>
+</body>
+</html>

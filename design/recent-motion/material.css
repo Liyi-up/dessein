@@ -1,0 +1,48 @@
+.sample-window { isolation: isolate; }
+.sample-window[data-open="false"] .window-film { --surface-clock: paused; }
+
+.rim-map, .prism-bed { position: absolute; inset: 0; }
+.prism-bed {
+  background: radial-gradient(ellipse 49% 26% at 72% 104%, #839bfa76, transparent),
+    radial-gradient(ellipse 58% 33% at 19% -8%, #68c6f991, transparent),
+    radial-gradient(ellipse 19% 90% at 106% 42%, #b4a1f369, transparent);
+}
+.rim-map { width: 100%; height: 100%; overflow: visible; }
+.rim-travel { stroke-dashoffset: var(--from); animation: patrol 7.6s linear infinite; animation-play-state: var(--clock); }
+.rim-source { --from: -465; --to: -1465; }
+.rim-reflection { --from: -12; --to: -1012; }
+.rim-diffuse { filter: blur(9px); }
+.rim-near { filter: blur(4px); }
+.rim-core { filter: blur(2px); }
+@keyframes patrol { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: var(--to); } }
+
+.flow-bed {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 40% 34px at 69% calc(100% - 49px), #a0f4d48a, transparent),
+    radial-gradient(ellipse 71% 38px at 23% calc(100% - 49px), #45acb780, transparent);
+}
+.flow-map { position: absolute; width: 100%; height: 76px; bottom: 11px; overflow: visible; }
+.flow-bloom { filter: blur(3px); }
+.flow-trace {
+  transform-box: view-box; transform-origin: 50% 50%;
+  animation: braid 4.6s ease-in-out infinite alternate; animation-play-state: var(--clock);
+}
+.trace-1 { animation-duration: 3.8s; animation-delay: -2.9s; }
+.trace-2 { animation-duration: 5.4s; animation-delay: -2.1s; }
+.flow-glint { animation: travel 3.7s linear infinite; animation-play-state: var(--clock); }
+.trace-1 .flow-glint { animation-delay: -1.25s; }
+.trace-2 .flow-glint { animation-delay: -2.55s; }
+@keyframes braid { from { transform: scaleY(.32); } to { transform: scaleY(.99); } }
+@keyframes travel { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -92; } }
+.sample-window:has(.window-film[data-material="confluence"]):has(.run.stop) footer {
+  border-top-color: transparent; transition: border-color 300ms 300ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  .film-look:has(.flow-bed) {
+    mask-image: linear-gradient(90deg,black,transparent 24px,transparent calc(100% - 24px),black),
+      linear-gradient(180deg,black 4px,#0009 20px,#0009 33px,#0003 49px,#0003 calc(100% - 63px),
+        black calc(100% - 48px),#0007 calc(100% - 28px),#0007 calc(100% - 18px),black calc(100% - 3px));
+  }
+  .flow-bed { opacity: .72; }
+}

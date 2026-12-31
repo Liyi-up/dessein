@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Dessein · 连接与提示词优化</title>
+  <link rel="stylesheet" href="../composer.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="panels.css">
+  <link rel="stylesheet" href="agents.css">
+</head>
+<body>
+<aside class="rail" aria-label="交互稿导航">
+  <header class="identity"><img src="../../art/dessein.svg" alt=""><div><strong>Dessein</strong><small>交互设计</small></div></header>
+  <nav id="chapters" aria-label="流程章节">
+    <button class="nav-overview" data-scene="overview"><i data-icon="route"></i>全流程</button>
+    <h2>首次使用</h2>
+    <button data-scene="start"><span>01</span>首次唤出</button>
+    <button data-scene="connections"><span>02</span>连接方式</button>
+    <button data-scene="gateway"><span>03</span>API 网关</button>
+    <h2>日常使用</h2>
+    <button data-scene="compose"><span>04</span>输入与优化</button>
+    <button data-scene="result"><span>05</span>结果与依据</button>
+    <button data-scene="shortcut"><span>06</span>菜单栏与快捷键</button>
+  </nav>
+  <div class="rail-end"><label for="branch">查看其他情况</label>
+    <select id="branch"><option value="">选择分支…</option>
+      <optgroup label="探测本机"><option value="mixed">单项探测失败</option><option value="all">四个 Agent 可用</option><option value="both">两个 Agent 可用</option><option value="onlyClaude">只有 Claude Code</option><option value="onlyCodex">只有 Codex</option><option value="none">没有安装 Agent</option><option value="login">已安装，待登录</option></optgroup>
+      <optgroup label="连接与结果"><option value="coexist">两种连接已就绪</option><option value="testError">网关测试失败</option><option value="sendError">优化途中断开</option><option value="uncited">结果无引用</option><option value="copyError">复制受限</option></optgroup>
+    </select>
+    <button data-scene="restart" class="restart"><i data-icon="refresh"></i>从头走一遍</button>
+  </div>
+</aside>
+<main>
+  <section id="overview" aria-label="产品交互流程图">
+    <div class="atlas">
+      <svg id="journey" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="group" aria-labelledby="map-title map-desc">
+        <title id="map-title">Dessein：从连接到复制提示词</title>
+        <desc id="map-desc">先选连接方式：本地 Agent 或自定义 API 网关。两种可同时配置。保存不启用；每次优化使用一个已选连接，首次发送确认后共用等待、结果与异常恢复。</desc>
+        <defs>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#aebbb8" opacity=".35"/></pattern>
+          <marker id="arr" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="m1 1 6 3-6 3" fill="none" stroke="#527873" stroke-width="1.5"/></marker>
+          <style>
+            #journey{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#203b3d}
+            #journey text{fill:#203b3d}#journey .mt{font-size:33px;font-weight:650;letter-spacing:-.8px}#journey .brandtext{font-size:15px;font-weight:650}
+            #journey .band{fill:#fcfdfb;stroke:#d7dfd9}#journey .num{font:600 14px ui-monospace,monospace;fill:#48716d}#journey .section{font-size:17px;font-weight:650}
+            #journey .meta{font-size:13px;fill:#52676a}#journey .node rect:first-child{fill:#fcfdfa;stroke:#a5bab3}#journey .node text{font-size:16px;font-weight:600}
+            #journey .node .sub{font-size:12.5px;font-weight:450;fill:#506467}#journey .chip rect:first-child{fill:#f0f4ef;stroke:none}#journey .chip text{font-size:14px}
+            #journey .tint rect:first-child{fill:#e7efea;stroke:#72978a}#journey .deep rect:first-child{fill:#254d50;stroke:#254d50}#journey .deep text{fill:white}#journey .deep .sub{fill:#dbe9e4}
+            #journey .amber rect:first-child{fill:#fbf1df;stroke:#c9ab7b}#journey .wire{fill:none;stroke:#77928c;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}#journey .alt{stroke-dasharray:4 4}
+            #journey [data-scene]{cursor:pointer}#journey [data-scene]:is(:hover,:focus-visible) rect:first-child{stroke:#216765;stroke-width:2.5}#journey [data-scene]:focus{outline:none}
+          </style>
+        </defs>
+        <rect width="1120" height="760" rx="16" fill="#f5f7f2"/><rect width="1120" height="760" rx="16" fill="url(#dots)"/>
+        <text x="38" y="36" class="brandtext">Dessein</text><text x="113" y="36" class="meta">/　产品交互</text>
+        <text x="38" y="80" class="mt">从选择连接，到复制提示词</text>
+        <circle cx="852" cy="63" r="4" fill="#345c56"/><text x="865" y="68" class="meta">主流程</text><path d="M937 63h25" class="wire alt"/><text x="971" y="68" class="meta">可选 / 恢复</text>
+        <rect class="band" x="26" y="106" width="1068" height="300" rx="15"/>
+        <text x="48" y="138" class="num">01</text><text x="80" y="138" class="section">选好连接</text><text x="183" y="138" class="meta">首次使用或切换时选择；两种方式可同时配置</text>
+        <g class="wire">
+          <path d="M173 248h17q6 0 6-6v-31q0-6 6-6h15" marker-end="url(#arr)"/>
+          <path d="M196 246v93q0 6 6 6h15" marker-end="url(#arr)"/>
+          <path d="M401 205h18m0 0v-28h27m-27 28v8h27m-27-8v44h27m-27-44v80h27"/>
+          <path d="M666 177h32q6 0 6 6v26h71" marker-end="url(#arr)"/><path d="M666 213h32q6 0 6-4"/>
+          <path d="M401 345h44" marker-end="url(#arr)"/><path d="M665 345h81q7 0 7-7v-97q0-7 7-7h17" marker-end="url(#arr)"/>
+        </g>
+        <g class="node" data-scene="connections" role="button" tabindex="0" aria-label="选择连接方式"><rect x="48" y="220" width="125" height="58" rx="12"/><text x="63" y="244">连接方式</text><text x="63" y="263" class="sub">菜单栏 / 输入框</text></g>
+        <g class="node tint" data-scene="agents" role="button" tabindex="0" aria-label="查看本地 Agent"><rect x="219" y="177" width="182" height="58" rx="12"/><text x="236" y="201">本地 Agent</text><text x="236" y="220" class="sub">自动发现 · 选择宿主</text></g>
+        <g class="node chip" data-scene="onlyClaude" role="button" tabindex="0" aria-label="体验只有一个 Agent"><rect x="448" y="163" width="217" height="28" rx="7"/><text x="462" y="182">一个可用　·　预选</text></g>
+        <g class="node chip" data-scene="both" role="button" tabindex="0" aria-label="体验两个 Agent"><rect x="448" y="199" width="217" height="28" rx="7"/><text x="462" y="218">多个可用　·　自己选</text></g>
+        <g class="node chip" data-scene="none" role="button" tabindex="0" aria-label="体验没有 Agent"><rect x="448" y="235" width="217" height="28" rx="7"/><text x="462" y="254">未找到　·　安装后重查</text></g>
+        <g class="node chip" data-scene="login" role="button" tabindex="0" aria-label="体验待登录"><rect x="448" y="271" width="217" height="28" rx="7"/><text x="462" y="290">待登录　·　登录后重查</text></g>
+        <g class="node tint" data-scene="gateway" role="button" tabindex="0" aria-label="配置 API 网关"><rect x="219" y="317" width="182" height="58" rx="12"/><text x="236" y="341">自定义 API 网关</text><text x="236" y="360" class="sub">自定义 · Magpie</text></g>
+        <g class="node" data-scene="gateway" role="button" tabindex="0" aria-label="查看网关测试"><rect x="448" y="317" width="217" height="58" rx="12"/><text x="465" y="341">填写端点，测试后保存</text><text x="465" y="360" class="sub">保存本身不会切换连接</text></g>
+        <text x="675" y="364" class="meta">使用此连接</text>
+        <g class="node deep" data-scene="coexist" role="button" tabindex="0" aria-label="查看两种连接并存"><rect x="778" y="180" width="270" height="74" rx="13"/><text x="798" y="210">当前连接</text><text x="798" y="233" class="sub">每次只用一种；另一种保留。</text></g>
+        <text x="782" y="319" class="meta">测试只用固定消息。</text><text x="782" y="342" class="meta">失败可修改重测，旧连接不变。</text>
+        <rect class="band" x="26" y="422" width="1068" height="150" rx="15"/>
+        <text x="48" y="455" class="num">02</text><text x="80" y="455" class="section">优化提示词</text><text x="197" y="455" class="meta">之后每次从这里开始</text>
+        <g class="wire" marker-end="url(#arr)"><path d="M220 510h27"/><path d="M385 510h27"/><path d="M632 510h26"/><path d="M830 510h27"/></g>
+        <g class="node" data-scene="compose" role="button" tabindex="0" aria-label="输入想法"><rect x="48" y="481" width="172" height="60" rx="11"/><text x="64" y="506">快捷键唤出</text><text x="64" y="526" class="sub">粘贴想法，最多撑到六行</text></g>
+        <g class="node" data-scene="compose" role="button" tabindex="0" aria-label="体验优化"><rect x="249" y="481" width="136" height="60" rx="11"/><text x="265" y="506">点「优化」</text><text x="265" y="526" class="sub">或按 ↵</text></g>
+        <g class="node amber" data-scene="consent" role="button" tabindex="0" aria-label="查看首次发送确认"><rect x="414" y="481" width="218" height="60" rx="11"/><text x="430" y="506">首次发送确认</text><text x="430" y="526" class="sub">同一已允许的连接直接跳过</text></g>
+        <g class="node" data-scene="waiting" role="button" tabindex="0" aria-label="体验等待和停止"><rect x="660" y="481" width="170" height="60" rx="11"/><text x="676" y="506">等待响应</text><text x="676" y="526" class="sub">原位按钮可停止</text></g>
+        <g class="node tint" data-scene="result" role="button" tabindex="0" aria-label="查看优化结果"><rect x="859" y="481" width="189" height="60" rx="11"/><text x="875" y="506">读优化后的正文</text><text x="875" y="526" class="sub">不执行原稿里的任务</text></g>
+        <rect class="band" x="26" y="589" width="1068" height="146" rx="15"/>
+        <text x="48" y="622" class="num">03</text><text x="80" y="622" class="section">带走或继续改</text>
+        <g class="wire alt"><path d="M745 542v29q0 7-7 7H178q-7 0-7 7v57" marker-end="url(#arr)"/><path d="M953 543v35q0 6-6 6H536q-6 0-6 6v51" marker-end="url(#arr)"/></g>
+        <path class="wire" d="M954 542v100" marker-end="url(#arr)"/>
+        <g class="node" data-scene="sendError" role="button" tabindex="0" aria-label="体验停止或失败后的恢复"><rect x="48" y="645" width="287" height="61" rx="11"/><text x="65" y="670">停止 / 失败 → 保留原稿</text><text x="65" y="690" class="sub">可修改、重试或手动切换连接</text></g>
+        <g class="node" data-scene="evidence" role="button" tabindex="0" aria-label="展开方法依据"><rect x="371" y="645" width="319" height="61" rx="11"/><text x="388" y="670">展开依据，或返回原文</text><text x="388" y="690" class="sub">改写片段对照方法原文；无引用不补编</text></g>
+        <path class="wire alt" d="M690 675h34" marker-end="url(#arr)"/>
+        <g class="node deep" data-scene="result" role="button" tabindex="0" aria-label="体验复制并返回"><rect x="728" y="645" width="320" height="61" rx="11"/><text x="745" y="670">复制并返回</text><text x="745" y="690" class="sub">只复制正文，成功才清稿、收窗</text></g>
+      </svg>
+    </div>
+    <footer class="atlas-foot"><span>点流程节点，可直接进入对应界面。</span><button data-scene="start">从首次唤出开始 <i data-icon="arrow"></i></button></footer>
+  </section>
+  <section class="studio" id="desktop" aria-label="macOS 桌面交互稿" hidden>
+    <div class="wallpaper"></div>
+    <div class="macbar"><div class="macmenu" aria-hidden="true"><i data-icon="apple"></i><b>访达</b><span>文件</span><span>编辑</span><span>显示</span><span>前往</span></div>
+      <div class="menuextras"><button id="status-item" class="status-item" data-action="menu" title="Dessein 状态菜单" aria-label="Dessein 状态菜单" aria-expanded="false"><img src="../../art/tray.svg" alt=""></button><i data-icon="wifi"></i><i data-icon="battery"></i><time>09:41</time></div>
+    </div>
+    <div id="status-menu" class="menu" role="group" aria-label="Dessein 菜单" data-open="false" inert>
+      <button data-action="show">打开 Dessein <kbd id="menu-combo"></kbd></button><hr>
+      <button data-action="connections">连接…</button><button data-action="shortcut">设置快捷键…</button><hr><button data-action="quit">退出</button>
+    </div>
+    <div class="stage"><section class="floater" data-open="true" aria-label="Dessein">
+      <div class="windowbar"><span class="appname"><img src="../../art/dessein.svg" alt="">Dessein</span><button data-action="shortcut" class="shortlink" title="更改快捷键" aria-label="更改唤出快捷键"><i data-icon="keyboard"></i><kbd id="combo"></kbd></button><button data-action="escape" class="dismiss" aria-label="返回或收起">esc</button></div>
+      <div id="surface"><div id="screen"></div></div>
+    </section></div>
+    <div id="return-hint" hidden><button data-action="show"><i data-icon="keyboard"></i>唤出 Dessein <kbd></kbd></button></div>
+    <div class="sr-only" role="status" aria-live="polite" id="announcement"></div>
+  </section>
+</main>
+<script src="shared.js"></script><script src="connections.js"></script><script src="desk.js"></script><script src="interaction.js"></script>
+</body>
+</html>

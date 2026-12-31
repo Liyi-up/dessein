@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Dessein — Lens</title>
+  <defs>
+    <linearGradient id="field" x1=".1" x2=".85" y2="1">
+      <stop stop-color="#edf2db"/><stop offset=".49" stop-color="#d4e4d0"/><stop offset="1" stop-color="#9ebdb2"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".18" y1=".12" x2=".85" y2=".92">
+      <stop stop-color="#d9f0df"/><stop offset=".28" stop-color="#75ac9e"/><stop offset=".57" stop-color="#5b887f"/><stop offset=".78" stop-color="#335957"/><stop offset="1" stop-color="#86aea4"/>
+    </linearGradient>
+    <radialGradient id="optic" cx=".30" cy=".19" r=".95">
+      <stop stop-color="#f8ffe3"/><stop offset=".30" stop-color="#dcebb8"/><stop offset=".64" stop-color="#8fc9ab"/><stop offset=".83" stop-color="#76afa2"/><stop offset="1" stop-color="#b5d9c1"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".81" y2="1">
+      <stop stop-color="#ffffec"/><stop offset=".60" stop-color="#e6f4d8"/><stop offset="1" stop-color="#427a71"/>
+    </linearGradient>
+    <clipPath id="aperture"><ellipse cx="63" cy="60" rx="37" ry="26" transform="rotate(-32 63 60)"/></clipPath>
+    <filter id="shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect x="11" y="12" width="106" height="106" rx="24" fill="#47675e" opacity=".13"/>
+  <rect x="11" y="10" width="106" height="106" rx="24" fill="url(#field)"/>
+  <ellipse cx="67" cy="78" rx="35" ry="18" transform="rotate(-26 67 78)" fill="#46665f" opacity=".30" filter="url(#shadow)"/>
+  <path d="M20 80 109 44" fill="none" stroke="#758d80" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="65" cy="67" rx="37" ry="26" transform="rotate(-32 65 67)" fill="url(#edge)"/>
+  <ellipse cx="64" cy="64" rx="37" ry="26" transform="rotate(-32 64 64)" fill="url(#edge)"/>
+  <ellipse cx="63" cy="60" rx="37" ry="26" transform="rotate(-32 63 60)" fill="url(#optic)" stroke="url(#rim)" stroke-width="1.4"/>
+  <g clip-path="url(#aperture)">
+    <path d="M25 83c25-9 31-24 40-27s20-2 39-12" fill="none" stroke="#e9ffd0" stroke-width="3" opacity=".65"/>
+    <path d="M25 80c25-9 31-23 40-26s20-2 39-12" fill="none" stroke="#4e8a79" stroke-width="2.5"/>
+    <path d="M36 69c0-12 11-23 24-28" fill="none" stroke="#ffffed" stroke-width="2.5" stroke-linecap="round" opacity=".92"/>
+    <path d="M63 82c13-4 23-13 27-20" fill="none" stroke="#ecffd7" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="64.5" cy="54.6" r="4.2" fill="#294b49"/>
+</svg>

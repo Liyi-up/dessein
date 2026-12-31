@@ -1,0 +1,4 @@
+interface:
+  display_name: "土豆改写"
+  short_description: "按土豆姐的公开方法，把一句想法改成能直接交给 AI 的提示词"
+  default_prompt: "用 $poteto-prompt 帮我把这句原话改成可直接发给 AI 的提示词："

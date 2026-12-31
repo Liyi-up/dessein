@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dessein · 第二轮图标</title>
+<style>
+  :root { color-scheme:light dark; --page:#f5f4f1; --ink:#252723; --muted:#5d615b; --line:#d6d7d1; background:var(--page); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif }
+  @media(prefers-color-scheme:dark) { :root { --page:#242626; --ink:#f2f2ee; --line:#444744; --muted:#b9bdb8 } }
+  * { box-sizing:border-box } body { max-width:960px; margin:0 auto; padding:30px clamp(16px,4vw,42px) }
+  header, footer { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  header { border-bottom:1px solid var(--line); padding-bottom:15px } h1 { margin:0; font-size:32px; font-weight:600; letter-spacing:-.04em }
+  header p, footer, figcaption p, .files { margin:0; font-size:14px; color:var(--muted) }
+  main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 20px; margin:24px 0 30px }
+  figure { margin:0; text-align:center } .hero { display:block; width:min(100%,206px); margin:auto; border-radius:22%; }
+  .hero img { display:block; width:100%; height:auto; filter:drop-shadow(0 1.5px 1.5px #16201926) }
+  h2 { margin:1px 0 0; font-weight:560; font-size:23px; } h2 span { color:var(--muted); font-size:.8em; font-weight:500; margin-right:3px }
+  .sizes { height:32px; display:flex; justify-content:center; align-items:center; gap:12px; margin:12px auto 7px }
+  .strip { display:inline-flex; overflow:hidden; border-radius:8px } .strip i { background:#e3e4df; color:#202322; display:grid; place-items:center; width:38px; height:26px }
+  .strip i+i { color:#fbfcf7; background:#383a3b } .strip i::after { content:""; display:block; width:18px; height:18px; background:currentColor; mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NjQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTQ0IDI0Ij4KICA8dGl0bGU+RGVzc2VpbiBF4oCTSiDCtyDoj5zljZXmoI/mqKHmnb88L3RpdGxlPgogIDxnIGZpbGw9IiMwMDAiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICA8cGF0aCBkPSJNNC4yIDcuNGMuOC0zLjEgMy43LTUgNy41LTUgNC40IDAgNyAyLjMgNi42IDYuNmwtLjcgNy40Yy0uMSAxLjcuMSAyLjQgMS4xIDIuNC42IDAgMS4zLS40IDEuOC0uOWwuNi43Yy0uOSAyLTIuNiAzLTQuNyAzLTEuOCAwLTMuMi0xLTMuNi0yLjUtMS42IDEuNy0zLjMgMi41LTUuNSAyLjUtMyAwLTUtMS45LTQuOC00LjUuMi0zIDIuNi00LjggNi42LTUuOGw0LjktMS4xLjEtMS42Yy4yLTIuNy0uOS00LjEtMy4xLTQuMS0xLjUgMC0yLjguNi0zLjUgMS43IDEuNS4zIDIuMiAxLjMgMiAyLjYtLjEgMS4zLTEuMSAyLjItMi41IDIuMi0xLjkgMC0zLjItMS40LTIuOC0zLjZabTkuNSA0LjVjLTMuOC45LTYuMSAyLjItNi40IDQuNS0uMSAxLjcuOCAyLjggMi4zIDIuOCAxLjUgMCAyLjgtMS4xIDMuNi0yLjVaIi8+CiAgICA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNCkiIGQ9Ik0xMy4yIDEuMWMtLjEgMi45IDEuMyA0LjkgMy43IDcuOCAyLjIgMi43IDMuNCA1IDMuMiA3LjUtLjIgNC0zLjUgNi41LTcuOSA2LjUtNC42IDAtOC4zLTIuOS04LjMtNy4xIDAtMy41IDIuNC02LjMgNC42LTguOCAyLTIuMyAzLjUtNC4zIDQuMS02cS4zLS42LjYuMVptLTEuNiA2LjhjLTMuMSAzLjMtNS40IDUuNS01IDguNS4xIDEuMi42IDIgMS40IDIuNi0uMi00LjQgMS45LTYuOCAzLjYtMTEuMVoiLz4KICAgIDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4KSIgZD0ibTIuMyA2LjEgMTYuOS0yLjZjMS40LS4yIDIgLjQgMi4yIDEuN2wxLjQgMTAuMmMuMSAxLjItLjQgMS45LTEuNiAyLjFsLTcuOCAxLjJjLTEuMi4yLTEuOC0uMy0yLTEuNGwtLjQtMi4xLTcuMSAxLjFjLTEuMi4yLTEuOS0uMy0yLjEtMS41TC43IDguM2MtLjItMS4zLjMtMiAxLjYtMi4yWm0xNC4yLjUuNCAyLjktNSAuOCAxLjQtMS44LTEuNC0xLjEtMy41IDQuNCA0LjYgMy4xIDEtMS41LTIuMi0xLjQgNi4yLTFxMS4xLS4yIDEtMS4ybC0uNi0zLjVaIi8+CiAgICA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NS45IC02LjEpIHNjYWxlKC4xNCkiIGQ9Ik0xODIgODBjLTE2LTIyLTQxLTMxLTY0LTI4LTI4IDMtNTAgMjUtNTggNTItMTAgMzQgMSA2NyAyNyA4NSAyMSAxNSA1MCAxNyA3MyA1IDI0LTEyIDM5LTMzIDQyLTU1IDQtMjQtNS00Mi0yMi01MS0xNy0xMC0zOC03LTUyIDUtMTUgMTItMjIgMzEtMTcgNDkgNCAxNCAxNSAyNCAzMSAyNCAxNiAwIDI4LTEwIDMwLTIzIDEtMTEtNS0yMS0xNS0yNC04LTItMTcgMy0xOSAxMSA2LTMgMTItMSAxNCA1IDMgNy0yIDE0LTEwIDE0LTEwIDEtMTctOC0xNi0xOCAwLTE0IDEyLTI2IDI3LTI3IDE1LTEgMjcgOSAzMCAyMyA0IDE5LTggMzktMjYgNTAtMTkgMTEtNDIgMTAtNjAtMy0yMC0xNS0yOC00MS0xOC02NSA3LTIwIDIyLTMzIDQxLTM5IDIxLTcgNDMtMSA2MiAxMFoiLz4KICAgIDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2KSIgZD0iTTIgMmg1djJoM3YxLjVoNFY0aDNWMmg1djNoLTR2MmgtM3YxMGgzdjJoNHYzaC01di0yaC0zdi0xLjVoLTRWMjBIN3YySDJ2LTNoNHYtMmgzVjdINlY1SDJabTguNiA4djIuMkgxMlYxMFptMi42IDB2Mi4yaDEuNFYxMFoiLz4KICAgIDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMCkiIGQ9Ik0xMC43IDEuNWExMCAxMCAwIDAgMCAwIDIwWm0yLjggMmE5LjUgOS41IDAgMCAxIDAgMTlaIi8+CiAgPC9nPgo8L3N2Zz4K") var(--offset) 0 / 108px 18px no-repeat }
+  .files { font-size:12px } .files span { padding:0 3px; opacity:.55 } a { color:inherit; text-underline-offset:3px }
+  a:focus-visible { outline:2px solid currentColor; outline-offset:3px } footer { border-top:1px solid var(--line); padding-top:15px }
+  footer p { margin:0 } @media(max-width:660px) { main { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px } }
+  @media(max-width:350px) { body {padding-inline:10px} main {column-gap:4px} }
+</style>
+<header><h1>Dessein</h1><p>图标提案 / 第二轮</p></header>
+<main>
+  <figure style="--offset:-0px">
+    <a class="hero" href="sort.png" aria-label="查看 E 字模 的原图"><img src="sort.png" width="1024" height="1024" alt="酒红底上的象牙白双层小写 a，带有铅字压痕。"></a>
+    <figcaption><h2><span>E</span> 字模</h2><p>铅字排印</p></figcaption>
+    <div class="sizes" aria-label="32 点应用图标、18 点浅色与深色菜单栏"><img src="sort.png" width="32" height="32" alt=""><span class="strip"><i></i><i></i></span></div>
+    <div class="files"><a href="sort.svg" aria-label="字模 矢量原稿">SVG</a><span> / </span><a download href="sort.png" aria-label="下载 字模 原图">PNG</a></div>
+  </figure>
+  <figure style="--offset:-18px">
+    <a class="hero" href="condensate.png" aria-label="查看 F 凝露 的原图"><img src="condensate.png" width="1024" height="1024" alt="一滴透明玻璃把深青色背景的光聚在底部。"></a>
+    <figcaption><h2><span>F</span> 凝露</h2><p>光学玻璃</p></figcaption>
+    <div class="sizes" aria-label="32 点应用图标、18 点浅色与深色菜单栏"><img src="condensate.png" width="32" height="32" alt=""><span class="strip"><i></i><i></i></span></div>
+    <div class="files"><a href="condensate.svg" aria-label="凝露 矢量原稿">SVG</a><span> / </span><a download href="condensate.png" aria-label="下载 凝露 原图">PNG</a></div>
+  </figure>
+  <figure style="--offset:-36px">
+    <a class="hero" href="return.png" aria-label="查看 G 回车 的原图"><img src="return.png" width="1024" height="1024" alt="米灰色机身上，一枚带折返箭头的橙色机械回车键。"></a>
+    <figcaption><h2><span>G</span> 回车</h2><p>工业键帽</p></figcaption>
+    <div class="sizes" aria-label="32 点应用图标、18 点浅色与深色菜单栏"><img src="return.png" width="32" height="32" alt=""><span class="strip"><i></i><i></i></span></div>
+    <div class="files"><a href="return.svg" aria-label="回车 矢量原稿">SVG</a><span> / </span><a download href="return.png" aria-label="下载 回车 原图">PNG</a></div>
+  </figure>
+  <figure style="--offset:-54px">
+    <a class="hero" href="gouge.png" aria-label="查看 H 木旋 的原图"><img src="gouge.png" width="1024" height="1024" alt="松绿木纹在暖纸上卷成一枚带刀痕的木花。"></a>
+    <figcaption><h2><span>H</span> 木旋</h2><p>木刻版画</p></figcaption>
+    <div class="sizes" aria-label="32 点应用图标、18 点浅色与深色菜单栏"><img src="gouge.png" width="32" height="32" alt=""><span class="strip"><i></i><i></i></span></div>
+    <div class="files"><a href="gouge.svg" aria-label="木旋 矢量原稿">SVG</a><span> / </span><a download href="gouge.png" aria-label="下载 木旋 原图">PNG</a></div>
+  </figure>
+  <figure style="--offset:-72px">
+    <a class="hero" href="blink.png" aria-label="查看 I 闪标 的原图"><img src="blink.png" width="1024" height="1024" alt="深紫色屏幕上，一枚长着两只眼睛的磷绿色工字光标。"></a>
+    <figcaption><h2><span>I</span> 闪标</h2><p>终端像素</p></figcaption>
+    <div class="sizes" aria-label="32 点应用图标、18 点浅色与深色菜单栏"><img src="blink.png" width="32" height="32" alt=""><span class="strip"><i></i><i></i></span></div>
+    <div class="files"><a href="blink.svg" aria-label="闪标 矢量原稿">SVG</a><span> / </span><a download href="blink.png" aria-label="下载 闪标 原图">PNG</a></div>
+  </figure>
+  <figure style="--offset:-90px">
+    <a class="hero" href="register.png" aria-label="查看 J 套准 的原图"><img src="register.png" width="1024" height="1024" alt="朱红色块上，两枚黑白半圆上下错开，留出一道直缝。"></a>
+    <figcaption><h2><span>J</span> 套准</h2><p>瑞士几何</p></figcaption>
+    <div class="sizes" aria-label="32 点应用图标、18 点浅色与深色菜单栏"><img src="register.png" width="32" height="32" alt=""><span class="strip"><i></i><i></i></span></div>
+    <div class="files"><a href="register.svg" aria-label="套准 矢量原稿">SVG</a><span> / </span><a download href="register.png" aria-label="下载 套准 原图">PNG</a></div>
+  </figure>
+</main>
+<footer><p>小样：应用图标 32 pt，菜单栏 18 pt。</p><a href="comparison.png">查看整张对照图</a></footer>
+</html>
